@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Water Tracker{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">HYDRATION</p>
+        <h1>Water Intake Tracker</h1>
+    </div>
+</section>
+
+<div class="stats-grid">
+    <div class="card stat-card">
+        <span>Current</span>
+        <strong>{{ total }} / {{ goal }} glasses</strong>
+    </div>
+    <div class="card stat-card">
+        <span>Goal Completion</span>
+        <strong>{{ progress }}%</strong>
+    </div>
+</div>
+
+<div class="card form-card wide-card">
+    <form method="POST" class="form-inline">
+        <div class="field-group">
+            <label for="glasses">Glass count</label>
+            <input type="number" min="1" id="glasses" name="glasses" value="1">
+        </div>
+        <button type="submit" name="action" value="add" class="btn btn-primary">Add Glass</button>
+        <button type="submit" name="action" value="remove" class="btn btn-secondary">Remove Glass</button>
+    </form>
+</div>
+
+{% if total >= goal %}
+<div class="success-banner">
+    <strong>Goal Completed</strong>
+</div>
+{% endif %}
+{% endblock %}

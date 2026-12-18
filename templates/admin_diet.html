@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Diet Plans{% endblock %}
+
+{% block content %}
+<div class="admin-diet-page">
+<section class="page-header">
+    <div>
+        <p class="eyebrow">ADMIN</p>
+        <h1>Diet Records</h1>
+    </div>
+</section>
+
+<section class="card form-card wide-card admin-diet-form-card">
+    <div class="admin-diet-section-heading">
+        <p class="eyebrow">PLAN BUILDER</p>
+        <h2>Add a diet plan</h2>
+    </div>
+    <form method="POST" action="{{ url_for('admin_diet_add') }}" class="form-grid">
+        <div class="field-group">
+            <label for="goal">Goal</label>
+            <input type="text" id="goal" name="goal" value="General Fitness">
+        </div>
+        <div class="field-group">
+            <label for="breakfast">Breakfast</label>
+            <input type="text" id="breakfast" name="breakfast" value="Healthy breakfast">
+        </div>
+        <div class="field-group">
+            <label for="lunch">Lunch</label>
+            <input type="text" id="lunch" name="lunch" value="Balanced lunch">
+        </div>
+        <div class="field-group">
+            <label for="dinner">Dinner</label>
+            <input type="text" id="dinner" name="dinner" value="Nutritious dinner">
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Add Diet Plan</button>
+    </form>
+</section>
+
+<section class="card table-card admin-diet-table-card">
+    <div class="admin-diet-section-heading">
+        <p class="eyebrow">SAVED PLANS</p>
+        <h2>Diet records</h2>
+    </div>
+    <div class="admin-diet-table-wrap">
+    <table class="data-table admin-diet-table">
+        <thead>
+            <tr>
+                <th>Goal</th>
+                <th>Breakfast</th>
+                <th>Lunch</th>
+                <th>Dinner</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for plan in diet_plans %}
+            <tr>
+                <td>{{ plan.get('goal') or plan.get('plan', {}).get('goal', '—') }}</td>
+                <td>{{ plan.get('breakfast') or plan.get('plan', {}).get('breakfast', '—') }}</td>
+                <td>{{ plan.get('lunch') or plan.get('plan', {}).get('lunch', '—') }}</td>
+                <td>{{ plan.get('dinner') or plan.get('plan', {}).get('dinner', '—') }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin_diet_delete', plan_id=plan._id) }}" onsubmit="return confirm('Delete this diet plan?');">
+                        <button type="submit" class="btn btn-danger small">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty-state">No diet plans found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+</div>
+{% endblock %}

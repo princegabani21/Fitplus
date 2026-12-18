@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Daily Goal{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">GOALS</p>
+        <h1>Daily Goal Tracker</h1>
+    </div>
+</section>
+
+<div class="card form-card wide-card">
+    <form method="POST" class="form-grid">
+        <div class="field-group">
+            <label for="workout_goal">Workout Goal</label>
+            <input type="number" id="workout_goal" name="workout_goal" value="{{ goals.workout_goal }}">
+        </div>
+        <div class="field-group">
+            <label for="water_goal">Water Goal (glasses)</label>
+            <input type="number" id="water_goal" name="water_goal" value="{{ goals.water_goal }}">
+        </div>
+        <div class="field-group">
+            <label for="calories_goal">Calories Goal</label>
+            <input type="number" id="calories_goal" name="calories_goal" value="{{ goals.calories_goal }}">
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Save Goal</button>
+    </form>
+</div>
+
+<div class="stats-grid">
+    <div class="card stat-card">
+        <span>Workout Progress</span>
+        <strong>{{ workout_pct }}%</strong>
+    </div>
+    <div class="card stat-card">
+        <span>Water Progress</span>
+        <strong>{{ water_pct }}%</strong>
+    </div>
+    <div class="card stat-card">
+        <span>Calories Progress</span>
+        <strong>{{ calories_pct }}%</strong>
+    </div>
+</div>
+{% endblock %}

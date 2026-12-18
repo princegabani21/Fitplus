@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Membership{% endblock %}
+
+{% block content %}
+<section class="membership-page">
+    <header class="membership-heading">
+        <p class="eyebrow">FITPLUSE MEMBERSHIP</p>
+        <h1>{% if membership %}Your member pass{% else %}Choose your plan{% endif %}</h1>
+        <p class="page-subtitle">
+            {% if membership %}Your paid membership is active until {{ membership.expires_at.strftime('%d %b %Y') }}.{% else %}Basic fitness tools are free. Choose a plan to unlock workouts, diet tools, progress tracking and your member QR.{% endif %}
+        </p>
+    </header>
+
+    {% if not membership %}
+        <div class="card">
+            <p class="eyebrow">FREE BASIC ACCESS</p>
+            <p>Use your dashboard, profile, BMI and calorie calculators, water tracker and daily goals for free. A paid membership unlocks the premium fitness tools below.</p>
+        </div>
+        {% if payment_mode == 'demo' %}
+            <p class="membership-payment-note" role="status">DEMO PAYMENT MODE: completing checkout activates your plan for testing. No real money will be charged.</p>
+        {% endif %}
+    {% endif %}
+
+    {% if membership and qr_code %}
+        <div class="membership-pass">
+            <div class="membership-details">
+                <div class="membership-brand">
+                    <span class="brand-icon">⚡</span>
+                    <strong>Fit<span>Pluse</span></strong>
+                </div>
+                <p class="membership-label">{{ membership.plan_name }} MEMBER</p>
+                <h2>{{ user.name }}</h2>
+                <p class="membership-number">{{ member_number }}</p>
+                <p class="membership-expiry">Valid through {{ membership.expires_at.strftime('%d %b %Y') }}</p>
+                <span class="membership-status"><span></span> Active membership</span>
+            </div>
+
+            <div class="membership-qr-wrap">
+                <img
+                    class="membership-qr"
+                    src="data:image/png;base64,{{ qr_code }}"
+                    alt="QR code for active FitPluse member {{ member_number }}"
+                >
+                <p>Verified member pass</p>
+            </div>
+        </div>
+    {% elif membership %}
+        <p class="membership-payment-note" role="status">Your membership is active, but the member pass could not be generated. Please try again later.</p>
+    {% else %}
+        <div class="membership-plan-grid">
+            {% for plan_id, plan in plans.items() %}
+                <article class="membership-plan-card card {% if plan_id == 'yearly' %}membership-plan-featured{% endif %}">
+                    {% if plan_id == 'yearly' %}<span class="membership-plan-tag">BEST VALUE</span>{% endif %}
+                    <p class="eyebrow">{{ plan.name|upper }} PLAN</p>
+                    <h2>₹{{ '{:,}'.format(plan.amount) }}</h2>
+                    <p class="membership-plan-duration">per {{ 'month' if plan_id == 'monthly' else 'year' }}</p>
+                    <ul>
+                        {% for feature in plan.features %}<li>{{ feature }}</li>{% endfor %}
+                    </ul>
+                    {% if payment_ready %}
+                        <form method="POST">
+                            <input type="hidden" name="plan_id" value="{{ plan_id }}">
+                            <button type="submit" class="btn btn-primary">Choose {{ plan.name }} plan</button>
+                        </form>
+                    {% else %}
+                        <button class="btn btn-primary" type="button" disabled>Payment setup required</button>
+                    {% endif %}
+                </article>
+            {% endfor %}
+        </div>
+
+        {% if not payment_ready %}
+            <p class="membership-payment-note">
+                {% if membership_status_available %}
+                    Online payment is not configured yet. Add Razorpay keys to the local <code>.env</code> file to enable checkout.
+                {% else %}
+                    Membership status could not be checked, so checkout is temporarily unavailable. Please try again.
+                {% endif %}
+            </p>
+        {% endif %}
+    {% endif %}
+
+    <a class="membership-back" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+</section>
+{% endblock %}

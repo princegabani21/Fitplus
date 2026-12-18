@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Exercise Search{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+
+    <div>
+        <p class="eyebrow">EXERCISES</p>
+        <h1>Exercise Search</h1>
+    </div>
+
+</section>
+
+<div class="card form-card wide-card">
+
+    <form method="GET" class="form-grid two-col">
+
+        <div class="field-group">
+            <label for="q">Exercise Name</label>
+            <input
+                type="text"
+                id="q"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search by name"
+            >
+        </div>
+
+        <div class="field-group">
+            <label for="category">Category</label>
+
+            <select id="category" name="category">
+
+                <option value="">All</option>
+
+                <option value="Chest"
+                    {% if category == 'Chest' %}selected{% endif %}>
+                    Chest
+                </option>
+
+                <option value="Legs"
+                    {% if category == 'Legs' %}selected{% endif %}>
+                    Legs
+                </option>
+
+                <option value="Back"
+                    {% if category == 'Back' %}selected{% endif %}>
+                    Back
+                </option>
+
+                <option value="Core"
+                    {% if category == 'Core' %}selected{% endif %}>
+                    Core
+                </option>
+
+                <option value="Cardio"
+                    {% if category == 'Cardio' %}selected{% endif %}>
+                    Cardio
+                </option>
+
+                <option value="Full Body"
+                    {% if category == 'Full Body' %}selected{% endif %}>
+                    Full Body
+                </option>
+
+            </select>
+
+        </div>
+
+        <div class="field-group">
+
+            <label for="difficulty">Difficulty</label>
+
+            <select id="difficulty" name="difficulty">
+
+                <option value="">All</option>
+
+                <option value="Beginner"
+                    {% if difficulty == 'Beginner' %}selected{% endif %}>
+                    Beginner
+                </option>
+
+                <option value="Intermediate"
+                    {% if difficulty == 'Intermediate' %}selected{% endif %}>
+                    Intermediate
+                </option>
+
+                <option value="Advanced"
+                    {% if difficulty == 'Advanced' %}selected{% endif %}>
+                    Advanced
+                </option>
+
+            </select>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card table-card">
+
+    <table class="data-table">
+
+        <thead>
+
+            <tr>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Difficulty</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for exercise in exercises %}
+
+            <tr>
+                <td>{{ exercise.name }}</td>
+                <td>{{ exercise.category }}</td>
+                <td>{{ exercise.difficulty }}</td>
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="3" class="empty-state">
+                    No exercises found.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

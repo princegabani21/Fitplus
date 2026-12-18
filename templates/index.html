@@ -1,0 +1,1695 @@
+{% extends "base.html" %}
+
+{% block title %}FitPluse | Smart Fitness & Diet Tracker{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            FITNESS TRACKING, MADE PERSONAL
+        </div>
+
+        <h1>
+            FitPluse for
+            <span class="gradient-text">everyday progress.</span>
+        </h1>
+
+        <p class="hero-text">
+            Keep your workouts, weight progress, hydration and nutrition goals
+            together. A practical way to see your routine clearly and keep showing up.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('register') }}" class="btn btn-primary hero-btn">
+                Create your account
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('login') }}" class="btn btn-secondary hero-btn">
+                Sign In
+            </a>
+
+        </div>
+
+        <div class="hero-trust">
+            <div class="trust-mark" aria-hidden="true">
+                <span>F</span>
+            </div>
+
+            <div>
+                <strong>Your routine, in one view</strong>
+                <small>Workouts · weight · daily habits</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- FITNESS PHOTOGRAPHY -->
+    <div class="hero-visual">
+        <figure class="hero-photo">
+            <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=85"
+                alt="Strength training equipment in a modern gym"
+                fetchpriority="high"
+            >
+            <figcaption class="hero-photo-caption">
+                <span>THE WORK ADDS UP</span>
+                <strong>Make progress<br>you can see.</strong>
+                <small>Training · habits · progress</small>
+            </figcaption>
+        </figure>
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+<section class="stats-strip">
+
+    <div class="landing-stat">
+
+        <span class="stat-symbol">🏋️</span>
+
+        <div>
+            <strong>Workout</strong>
+            <small>Track every session</small>
+        </div>
+
+    </div>
+
+
+    <div class="landing-stat">
+
+        <span class="stat-symbol">⚖️</span>
+
+        <div>
+            <strong>BMI</strong>
+            <small>Understand your body</small>
+        </div>
+
+    </div>
+
+
+    <div class="landing-stat">
+
+        <span class="stat-symbol">🥗</span>
+
+        <div>
+            <strong>Diet</strong>
+            <small>Goal-based guidance</small>
+        </div>
+
+    </div>
+
+
+    <div class="landing-stat">
+
+        <span class="stat-symbol">🔥</span>
+
+        <div>
+            <strong>Streaks</strong>
+            <small>Stay consistent</small>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+<section class="landing-section">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">POWERFUL FEATURES</span>
+
+        <h2>
+            Everything you need to
+            <span class="gradient-text">stay on track.</span>
+        </h2>
+
+        <p>
+            FitPluse brings your essential fitness tools together
+            in one clean and intelligent platform.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card card">
+
+            <div class="feature-icon green-icon">
+                🏋️
+            </div>
+
+            <div class="feature-number">
+                01
+            </div>
+
+            <h3>Workout Tracking</h3>
+
+            <p>
+                Record exercises, sets, reps, duration and
+                calories burned. Keep your entire workout
+                history organized.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Explore workouts →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card card">
+
+            <div class="feature-icon blue-icon">
+                📊
+            </div>
+
+            <div class="feature-number">
+                02
+            </div>
+
+            <h3>Progress Insights</h3>
+
+            <p>
+                Monitor your weight, BMI, streaks and
+                progress over time so you always know
+                how far you've come.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Track progress →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card card">
+
+            <div class="feature-icon orange-icon">
+                🥗
+            </div>
+
+            <div class="feature-number">
+                03
+            </div>
+
+            <h3>Personalized Diet</h3>
+
+            <p>
+                Get general meal guidance based on your
+                fitness goal, activity level, height and
+                weight.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                View diet plans →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card card">
+
+            <div class="feature-icon purple-icon">
+                💧
+            </div>
+
+            <div class="feature-number">
+                04
+            </div>
+
+            <h3>Water Tracking</h3>
+
+            <p>
+                Track your daily water intake and maintain
+                healthy hydration habits throughout
+                your fitness journey.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Track hydration →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card card">
+
+            <div class="feature-icon red-icon">
+                🔥
+            </div>
+
+            <div class="feature-number">
+                05
+            </div>
+
+            <h3>Workout Streaks</h3>
+
+            <p>
+                Build consistency by tracking your current
+                and best workout streaks and unlock
+                achievement levels.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Build your streak →
+            </a>
+
+        </div>
+
+
+        <div class="feature-card card">
+
+            <div class="feature-icon cyan-icon">
+                🧮
+            </div>
+
+            <div class="feature-number">
+                06
+            </div>
+
+            <h3>Calorie Calculator</h3>
+
+            <p>
+                Estimate calories burned from your
+                exercise duration and body weight.
+            </p>
+
+            <a href="{{ url_for('register') }}">
+                Calculate calories →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DASHBOARD PREVIEW -->
+<section class="preview-section">
+
+    <div class="preview-text">
+
+        <span class="eyebrow">BUILT AROUND YOUR ROUTINE</span>
+
+        <h2>
+            Your fitness journey,
+            <span class="gradient-text">all in one place.</span>
+        </h2>
+
+        <p>
+            See your workouts, BMI, hydration, achievements,
+            weight progress and daily goals at a glance.
+        </p>
+
+        <div class="check-list">
+
+            <div>
+                <span>✓</span>
+                Workout statistics
+            </div>
+
+            <div>
+                <span>✓</span>
+                BMI & weight insights
+            </div>
+
+            <div>
+                <span>✓</span>
+                Daily hydration tracking
+            </div>
+
+            <div>
+                <span>✓</span>
+                Streak & achievement system
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('register') }}" class="btn btn-primary">
+            Create Free Account →
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-preview card">
+
+        <div class="preview-top">
+
+            <div>
+                <small>PRODUCT PREVIEW · SAMPLE DATA</small>
+                <h3>Your Fitness Overview</h3>
+            </div>
+
+            <div class="preview-avatar">
+                P
+            </div>
+
+        </div>
+
+
+        <div class="preview-grid">
+
+            <div class="preview-stat">
+
+                <span>🏋️</span>
+
+                <small>Workouts</small>
+
+                <strong>12</strong>
+
+                <em>+18%</em>
+
+            </div>
+
+
+            <div class="preview-stat">
+
+                <span>🔥</span>
+
+                <small>Streak</small>
+
+                <strong>7 Days</strong>
+
+                <em>Active</em>
+
+            </div>
+
+
+            <div class="preview-stat">
+
+                <span>⚖️</span>
+
+                <small>BMI</small>
+
+                <strong>23.4</strong>
+
+                <em>Normal</em>
+
+            </div>
+
+
+            <div class="preview-stat">
+
+                <span>💧</span>
+
+                <small>Water</small>
+
+                <strong>6 / 8</strong>
+
+                <em>75%</em>
+
+            </div>
+
+        </div>
+
+
+        <div class="preview-chart">
+
+            <div class="chart-header">
+
+                <span>Example weight trend</span>
+
+                <strong>65.2 kg</strong>
+
+            </div>
+
+            <div class="fake-chart">
+
+                <div class="chart-line"></div>
+
+                <div class="chart-dot dot-one"></div>
+                <div class="chart-dot dot-two"></div>
+                <div class="chart-dot dot-three"></div>
+                <div class="chart-dot dot-four"></div>
+                <div class="chart-dot dot-five"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section">
+
+    <div class="cta-glow"></div>
+
+    <div class="cta-content">
+
+        <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+
+        <h2>
+            Ready to become
+            <span class="gradient-text">stronger?</span>
+        </h2>
+
+        <p>
+            Start tracking your fitness journey today.
+            Small steps. Consistent progress. Better you.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="btn btn-primary cta-btn">
+            Get Started with FitPluse →
+        </a>
+
+    </div>
+
+</section>
+
+
+<style>
+
+/* =========================================================
+   LANDING PAGE
+   ========================================================= */
+
+.hero {
+    min-height: 650px;
+
+    display: grid;
+
+    grid-template-columns: 1.05fr 0.95fr;
+
+    align-items: center;
+
+    gap: 60px;
+
+    padding: 45px 0 80px;
+}
+
+.hero-content {
+    animation: heroText 0.8s ease both;
+}
+
+@keyframes heroText {
+
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-badge {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 8px 13px;
+
+    margin-bottom: 22px;
+
+    border: 1px solid rgba(46, 232, 138, 0.2);
+
+    border-radius: 100px;
+
+    background: rgba(46, 232, 138, 0.06);
+
+    color: var(--green);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+}
+
+.pulse-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 0 5px rgba(46, 232, 138, 0.08);
+
+    animation: pulseDot 1.7s infinite;
+}
+
+@keyframes pulseDot {
+
+    50% {
+        box-shadow:
+            0 0 0 9px rgba(46, 232, 138, 0.02);
+    }
+}
+
+.hero h1 {
+    max-width: 700px;
+
+    font-size: clamp(50px, 6vw, 78px);
+
+    line-height: 0.98;
+
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    color: var(--green);
+
+    background: linear-gradient(
+        90deg,
+        #2ee88a,
+        #75ffc0
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text {
+    max-width: 610px;
+
+    color: var(--muted);
+
+    font-size: 16px;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.hero-btn {
+    min-height: 49px;
+}
+
+.hero-trust {
+    display: flex;
+
+    align-items: center;
+
+    gap: 13px;
+
+    margin-top: 35px;
+}
+
+.trust-avatars {
+    display: flex;
+}
+
+.trust-avatars span {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    margin-left: -7px;
+
+    border: 2px solid var(--bg);
+
+    border-radius: 50%;
+
+    background: #12232e;
+
+    font-size: 15px;
+}
+
+.trust-avatars span:first-child {
+    margin-left: 0;
+}
+
+.trust-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--green);
+    background: rgba(197, 243, 109, 0.08);
+    font-family: "Outfit", sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.hero-trust strong,
+.hero-trust small {
+    display: block;
+}
+
+.hero-trust strong {
+    font-size: 12px;
+}
+
+.hero-trust small {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   HERO VISUAL
+   ========================================================= */
+
+.hero-visual {
+    position: relative;
+
+    min-height: 520px;
+
+    display: grid;
+
+    place-items: center;
+
+    animation: heroVisual 0.9s ease 0.15s both;
+}
+
+.hero-photo {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 5 / 4;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    background: #182118;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.38);
+}
+
+.hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(transparent, rgba(3, 10, 8, 0.88));
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hero-photo:hover img {
+    transform: scale(1.035);
+}
+
+.hero-photo-caption {
+    position: absolute;
+    z-index: 1;
+    right: 28px;
+    bottom: 26px;
+    left: 28px;
+    display: grid;
+    gap: 8px;
+}
+
+.hero-photo-caption > span {
+    color: var(--green-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-photo-caption strong {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.05;
+}
+
+.hero-photo-caption small {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+}
+
+@keyframes heroVisual {
+
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero-glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.13);
+
+    filter: blur(70px);
+
+    animation: orbGlow 4s ease-in-out infinite;
+}
+
+@keyframes orbGlow {
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.7;
+    }
+}
+
+.fitness-orb {
+    position: relative;
+
+    width: 310px;
+    height: 310px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(46, 232, 138, 0.14),
+            rgba(5, 11, 18, 0.95) 65%
+        );
+
+    border: 1px solid rgba(46, 232, 138, 0.2);
+
+    box-shadow:
+        inset 0 0 60px rgba(46, 232, 138, 0.07),
+        0 0 80px rgba(46, 232, 138, 0.08);
+}
+
+.orb-ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(46, 232, 138, 0.2);
+}
+
+.ring-one {
+    width: 390px;
+    height: 390px;
+
+    border-style: dashed;
+
+    animation: rotateRing 18s linear infinite;
+}
+
+.ring-two {
+    width: 450px;
+    height: 450px;
+
+    border-color: rgba(46, 232, 138, 0.07);
+
+    animation: rotateRing 25s linear infinite reverse;
+}
+
+@keyframes rotateRing {
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.orb-center {
+    width: 130px;
+    height: 130px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.08);
+
+    border: 1px solid rgba(46, 232, 138, 0.28);
+
+    box-shadow:
+        0 0 45px rgba(46, 232, 138, 0.12);
+}
+
+.orb-center span {
+    font-size: 27px;
+
+    color: var(--green);
+}
+
+.orb-center strong {
+    font-family: "Outfit", sans-serif;
+
+    font-size: 21px;
+
+    color: white;
+}
+
+.orb-center small {
+    color: var(--green);
+
+    font-size: 8px;
+
+    letter-spacing: 4px;
+}
+
+
+/* =========================================================
+   FLOATING CARDS
+   ========================================================= */
+
+.floating-card {
+    position: absolute;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 13px 15px;
+
+    min-width: 185px;
+
+    border-radius: 15px;
+
+    background: rgba(10, 24, 33, 0.88);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    backdrop-filter: blur(16px);
+
+    animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.workout-float {
+    left: 0;
+    top: 95px;
+}
+
+.water-float {
+    right: -5px;
+    top: 185px;
+
+    animation-delay: 1s;
+}
+
+.bmi-float {
+    left: 45px;
+    bottom: 65px;
+
+    animation-delay: 2s;
+}
+
+.float-icon {
+    width: 39px;
+    height: 39px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    background: rgba(46, 232, 138, 0.08);
+
+    font-size: 19px;
+}
+
+.floating-card small,
+.floating-card strong {
+    display: block;
+}
+
+.floating-card small {
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.floating-card strong {
+    font-size: 15px;
+}
+
+.float-check {
+    margin-left: auto;
+
+    color: var(--green);
+
+    font-weight: 900;
+}
+
+.normal-label {
+    margin-left: auto;
+
+    color: var(--green);
+
+    font-size: 10px;
+
+    font-weight: 800;
+}
+
+.mini-progress {
+    width: 35px;
+    height: 4px;
+
+    margin-left: auto;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    overflow: hidden;
+}
+
+.mini-progress span {
+    display: block;
+
+    width: 75%;
+    height: 100%;
+
+    background: var(--green);
+}
+
+
+/* =========================================================
+   STATS
+   ========================================================= */
+
+.stats-strip {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 1px;
+
+    margin: 20px 0 100px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.landing-stat {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 23px;
+
+    background: rgba(9, 20, 29, 0.7);
+}
+
+.stat-symbol {
+    width: 43px;
+    height: 43px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: rgba(46, 232, 138, 0.07);
+}
+
+.landing-stat strong,
+.landing-stat small {
+    display: block;
+}
+
+.landing-stat strong {
+    font-size: 13px;
+}
+
+.landing-stat small {
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.landing-section {
+    padding: 30px 0 110px;
+}
+
+.section-heading {
+    max-width: 650px;
+
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    margin: 10px 0 15px;
+}
+
+.section-heading p {
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   FEATURES
+   ========================================================= */
+
+.feature-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+}
+
+.feature-card {
+    position: relative;
+
+    min-height: 260px;
+
+    padding: 25px;
+
+    overflow: hidden;
+
+    animation: featureRise 0.65s ease both;
+}
+
+.feature-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.feature-card:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.feature-card:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.feature-card:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+.feature-card:nth-child(6) {
+    animation-delay: 0.4s;
+}
+
+@keyframes featureRise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.feature-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: -50px;
+    bottom: -50px;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.08);
+
+    filter: blur(15px);
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 14px;
+
+    font-size: 21px;
+
+    margin-bottom: 18px;
+}
+
+.green-icon {
+    background: rgba(46, 232, 138, 0.1);
+}
+
+.blue-icon {
+    background: rgba(66, 153, 225, 0.1);
+}
+
+.orange-icon {
+    background: rgba(255, 166, 77, 0.1);
+}
+
+.purple-icon {
+    background: rgba(174, 100, 255, 0.1);
+}
+
+.red-icon {
+    background: rgba(255, 92, 108, 0.1);
+}
+
+.cyan-icon {
+    background: rgba(61, 216, 235, 0.1);
+}
+
+.feature-number {
+    position: absolute;
+
+    top: 23px;
+    right: 23px;
+
+    color: rgba(255, 255, 255, 0.12);
+
+    font-family: "Outfit", sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+.feature-card h3 {
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    margin-bottom: 18px;
+}
+
+.feature-card a {
+    color: var(--green);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   PREVIEW
+   ========================================================= */
+
+.preview-section {
+    display: grid;
+
+    grid-template-columns: 0.8fr 1.2fr;
+
+    align-items: center;
+
+    gap: 70px;
+
+    padding: 30px 0 110px;
+}
+
+.preview-text p {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    margin: 18px 0 25px;
+}
+
+.check-list {
+    margin-bottom: 28px;
+}
+
+.check-list div {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 11px;
+
+    color: #cbd7d2;
+
+    font-size: 13px;
+}
+
+.check-list span {
+    color: var(--green);
+
+    font-weight: 900;
+}
+
+.dashboard-preview {
+    padding: 25px;
+
+    transform: perspective(1000px) rotateY(-3deg);
+
+    transition: 0.4s ease;
+}
+
+.dashboard-preview:hover {
+    transform: perspective(1000px) rotateY(0deg) translateY(-5px);
+}
+
+.preview-top {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.preview-top small {
+    color: var(--green);
+
+    font-size: 9px;
+
+    letter-spacing: 1.5px;
+}
+
+.preview-top h3 {
+    margin-top: 4px;
+
+    font-size: 18px;
+}
+
+.preview-avatar {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+
+    color: #031009;
+
+    background: var(--green);
+
+    font-weight: 800;
+}
+
+.preview-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px;
+}
+
+.preview-stat {
+    padding: 15px;
+
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.preview-stat > span {
+    display: block;
+
+    margin-bottom: 8px;
+}
+
+.preview-stat small,
+.preview-stat strong,
+.preview-stat em {
+    display: block;
+}
+
+.preview-stat small {
+    color: var(--muted);
+
+    font-size: 9px;
+}
+
+.preview-stat strong {
+    margin: 2px 0;
+
+    font-size: 16px;
+}
+
+.preview-stat em {
+    color: var(--green);
+
+    font-size: 8px;
+
+    font-style: normal;
+}
+
+.preview-chart {
+    margin-top: 13px;
+
+    padding: 18px;
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.chart-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+.chart-header strong {
+    color: var(--text);
+
+    font-size: 14px;
+}
+
+.fake-chart {
+    position: relative;
+
+    height: 130px;
+
+    margin-top: 12px;
+
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        );
+
+    background-size: 100% 32px;
+}
+
+.chart-line {
+    position: absolute;
+
+    left: 5%;
+    right: 5%;
+
+    top: 55%;
+
+    height: 2px;
+
+    background: var(--green);
+
+    transform:
+        rotate(-8deg)
+        skewX(-18deg);
+
+    box-shadow:
+        0 0 12px rgba(46, 232, 138, 0.5);
+}
+
+.chart-dot {
+    position: absolute;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 10px rgba(46, 232, 138, 0.6);
+}
+
+.dot-one {
+    left: 7%;
+    top: 67%;
+}
+
+.dot-two {
+    left: 27%;
+    top: 60%;
+}
+
+.dot-three {
+    left: 48%;
+    top: 54%;
+}
+
+.dot-four {
+    left: 69%;
+    top: 39%;
+}
+
+.dot-five {
+    right: 7%;
+    top: 28%;
+}
+
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.cta-section {
+    position: relative;
+
+    padding: 75px 30px;
+
+    margin: 20px 0 30px;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    border: 1px solid rgba(46, 232, 138, 0.15);
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(46, 232, 138, 0.09),
+            rgba(7, 17, 25, 0.95) 65%
+        );
+}
+
+.cta-glow {
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.07);
+
+    filter: blur(80px);
+
+    pointer-events: none;
+}
+
+.cta-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+.cta-content h2 {
+    margin: 10px 0 12px;
+
+    font-size: clamp(30px, 5vw, 48px);
+}
+
+.cta-content p {
+    max-width: 520px;
+
+    margin: 0 auto 25px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.cta-btn {
+    padding: 14px 23px;
+}
+
+
+/* =========================================================
+   LANDING RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        text-align: center;
+    }
+
+    .hero-text {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-trust {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 450px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .preview-section {
+        grid-template-columns: 1fr;
+
+        gap: 45px;
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding-top: 25px;
+    }
+
+    .hero h1 {
+        font-size: 46px;
+    }
+
+    .hero-visual {
+        transform: none;
+        width: 100%;
+        margin-top: 0;
+        min-height: 390px;
+    }
+
+    .stats-strip {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-preview {
+        transform: none;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .hero-visual {
+        transform: none;
+        margin: 0;
+        min-height: 0;
+    }
+
+    .hero-photo-caption {
+        right: 18px;
+        bottom: 18px;
+        left: 18px;
+    }
+
+    .stats-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+</style>
+
+{% endblock %}

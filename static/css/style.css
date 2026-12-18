@@ -1,0 +1,4058 @@
+
+
+:root {
+    --bg: #0c100d;
+    --bg-secondary: #101811;
+    --card: rgba(20, 29, 22, 0.84);
+    --card-solid: #141d16;
+
+    --green: #c5f36d;
+    --green-dark: #9ac53e;
+    --green-light: #dfff9c;
+
+    --text: #f4f5ef;
+    --muted: #a0aa9c;
+    --border: rgba(197, 243, 109, 0.16);
+
+    --danger: #ff5c6c;
+    --warning: #ffc857;
+
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+
+    --radius: 20px;
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(197, 243, 109, 0.07),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(197, 243, 109, 0.035),
+            transparent 25%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    font-family: "Inter", Arial, sans-serif;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--green);
+    color: #031009;
+}
+
+
+/* =========================================================
+   BACKGROUND GLOW
+   ========================================================= */
+
+.bg-glow {
+    position: fixed;
+
+    width: 380px;
+    height: 380px;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.055);
+
+    filter: blur(90px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.glow-one {
+    top: 5%;
+    left: -180px;
+}
+
+.glow-two {
+    bottom: 0;
+    right: -180px;
+}
+
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 6%;
+
+    background: rgba(5, 11, 18, 0.92);
+
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: "Outfit", Arial, sans-serif;
+
+    font-size: 25px;
+    font-weight: 800;
+
+    letter-spacing: -0.8px;
+}
+
+.brand > span:last-child > span {
+    color: var(--green);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    color: #031009;
+
+    background: var(--green);
+
+    box-shadow:
+        0 0 20px rgba(46, 232, 138, 0.35);
+
+    font-size: 18px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+.nav-links a {
+    position: relative;
+
+    padding: 9px 13px;
+
+    color: #aebdb7;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        color 0.25s ease,
+        background 0.25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-links a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 2px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--green);
+
+    transform: translateX(-50%);
+
+    transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+    width: 60%;
+}
+
+.nav-register {
+    color: #031009 !important;
+
+    background: var(--green);
+
+    border-radius: 10px;
+
+    padding: 10px 18px !important;
+
+    margin-left: 8px;
+
+    box-shadow:
+        0 8px 25px rgba(46, 232, 138, 0.2);
+}
+
+.nav-register:hover {
+    color: #031009 !important;
+
+    background: var(--green-light);
+
+    transform: translateY(-2px);
+}
+
+.nav-register::after {
+    display: none;
+}
+
+.nav-logout {
+    color: #ff8994 !important;
+}
+
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+.menu-toggle {
+    display: none;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--text);
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.page-wrapper {
+    width: min(1180px, 92%);
+
+    margin: 0 auto;
+
+    min-height: calc(100vh - 160px);
+
+    padding: 55px 0;
+}
+
+
+/* =========================================================
+   HEADINGS
+   ========================================================= */
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Outfit", Arial, sans-serif;
+
+    line-height: 1.15;
+}
+
+h1 {
+    font-size: clamp(34px, 5vw, 58px);
+
+    letter-spacing: -2px;
+}
+
+h2 {
+    font-size: clamp(27px, 4vw, 40px);
+}
+
+h3 {
+    font-size: 21px;
+}
+
+.text-green {
+    color: var(--green);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: 0;
+
+    padding: 12px 20px;
+
+    border-radius: 12px;
+
+    font-weight: 700;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary {
+    color: #031009;
+
+    background: linear-gradient(
+        135deg,
+        var(--green),
+        var(--green-light)
+    );
+
+    box-shadow:
+        0 10px 30px rgba(46, 232, 138, 0.18);
+}
+
+.btn-primary:hover {
+    box-shadow:
+        0 15px 38px rgba(46, 232, 138, 0.28);
+}
+
+.btn-secondary {
+    color: var(--text);
+
+    background: rgba(255, 255, 255, 0.055);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.btn-danger {
+    color: white;
+
+    background: var(--danger);
+}
+
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(17, 35, 47, 0.88),
+            rgba(7, 18, 27, 0.88)
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: blur(15px);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    border-color: rgba(46, 232, 138, 0.28);
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(46, 232, 138, 0.05);
+}
+
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #cbd7d2;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    color: var(--text);
+
+    background: rgba(0, 0, 0, 0.22);
+
+    border: 1px solid rgba(255, 255, 255, 0.09);
+
+    border-radius: 11px;
+
+    outline: none;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #61716b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--green);
+
+    box-shadow:
+        0 0 0 3px rgba(46, 232, 138, 0.08);
+}
+
+select option {
+    background: #0a151e;
+}
+
+
+/* =========================================================
+   FLASH MESSAGE
+   ========================================================= */
+
+.flash-container {
+    position: fixed;
+
+    top: 92px;
+    right: 25px;
+
+    z-index: 2000;
+
+    width: min(380px, calc(100% - 30px));
+}
+
+.flash-message {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    margin-bottom: 10px;
+
+    border-radius: 13px;
+
+    background: rgba(12, 26, 36, 0.96);
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: var(--shadow);
+}
+
+.flash-message.success {
+    border-color: rgba(46, 232, 138, 0.3);
+}
+
+.flash-message.danger {
+    border-color: rgba(255, 92, 108, 0.3);
+}
+
+.flash-message > span {
+    width: 25px;
+    height: 25px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.12);
+
+    color: var(--green);
+
+    font-weight: 800;
+}
+
+.flash-message button {
+    margin-left: auto;
+
+    border: 0;
+
+    background: none;
+
+    color: #80918b;
+
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.footer {
+    width: 92%;
+
+    max-width: 1180px;
+
+    margin: 0 auto;
+
+    padding: 35px 0 30px;
+
+    text-align: center;
+
+    color: #74857f;
+}
+
+.footer-brand {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text);
+
+    font-family: "Outfit", Arial, sans-serif;
+
+    font-size: 20px;
+}
+
+.footer-brand strong span {
+    color: var(--green);
+}
+
+.footer p {
+    margin-top: 8px;
+
+    font-size: 13px;
+}
+
+.footer-line {
+    width: 100%;
+
+    height: 1px;
+
+    margin: 25px 0;
+
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.footer small {
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+   ========================================================= */
+
+.page-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.eyebrow {
+    color: var(--green);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.stat-card {
+    position: relative;
+
+    padding: 23px;
+
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    right: -35px;
+    top: -35px;
+
+    background: rgba(46, 232, 138, 0.08);
+
+    border-radius: 50%;
+
+    filter: blur(3px);
+}
+
+.stat-icon {
+    font-size: 26px;
+
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-family: "Outfit", Arial, sans-serif;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    color: var(--text);
+}
+
+.stat-label {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 3px;
+}
+/* =========================================================
+   DASHBOARD — PART 2
+   ========================================================= */
+
+.stat-value {
+    font-family: "Outfit", Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+
+/* =========================================================
+   DASHBOARD STEP 1
+   ========================================================= */
+
+.dashboard-page {
+    position: relative;
+}
+
+.dashboard-section {
+    margin-bottom: 22px;
+    animation: sectionReveal 0.6s ease both;
+}
+
+.dashboard-section:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.dashboard-section:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.dashboard-section:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.dashboard-section:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   SECTION HEADING
+   ========================================================= */
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   DASHBOARD STATS
+   ========================================================= */
+
+.dashboard-stats {
+    margin-bottom: 0;
+}
+
+.dashboard-card {
+    min-height: 145px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 23px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    animation: dashboardCardIn 0.55s ease both;
+}
+
+.dashboard-stats .dashboard-card:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.dashboard-stats .dashboard-card:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.dashboard-stats .dashboard-card:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+@keyframes dashboardCardIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    right: -45px;
+    top: -45px;
+
+    border-radius: 50%;
+
+    background: rgba(46, 232, 138, 0.06);
+
+    transition: transform 0.35s ease;
+}
+
+.dashboard-card:hover::before {
+    transform: scale(1.35);
+}
+
+.dashboard-stats .dashboard-card {
+    border-color: rgba(197, 243, 109, 0.13);
+    background: linear-gradient(145deg, rgba(197, 243, 109, 0.055), transparent 68%), var(--card);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-stats .dashboard-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(197, 243, 109, 0.34);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.2);
+}
+
+.dashboard-card .stat-icon {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    margin: 0;
+
+    border-radius: 16px;
+
+    background: rgba(46, 232, 138, 0.10);
+
+    border: 1px solid rgba(46, 232, 138, 0.12);
+
+    font-size: 25px;
+}
+
+.dashboard-card p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-bottom: 5px;
+}
+
+.dashboard-card h2 {
+    font-size: 29px;
+
+    margin: 0;
+
+    color: var(--text);
+}
+
+.dashboard-card small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    margin-top: 4px;
+}
+
+.membership-page {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 18px 0 42px;
+}
+
+.membership-heading {
+    margin-bottom: 28px;
+}
+
+.membership-heading h1 {
+    margin-bottom: 8px;
+}
+
+.membership-pass {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 230px;
+    align-items: center;
+    gap: 28px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(125deg, rgba(46, 232, 138, 0.12), transparent 58%), var(--card-solid);
+    box-shadow: var(--shadow);
+}
+
+.membership-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 44px;
+    font-family: "Outfit", Arial, sans-serif;
+    font-size: 20px;
+}
+
+.membership-brand strong span {
+    color: var(--green);
+}
+
+.membership-label {
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.membership-details h2 {
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+    font-size: 30px;
+}
+
+.membership-number {
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.membership-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.membership-status span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.membership-qr-wrap {
+    justify-self: end;
+    width: 230px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.membership-qr {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    image-rendering: pixelated;
+}
+
+.membership-qr-wrap p {
+    margin-top: 8px;
+    color: #17231d;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.membership-back {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green-light);
+    font-weight: 600;
+}
+
+.membership-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.membership-plan-card {
+    position: relative;
+    padding: 28px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, rgba(197, 243, 109, 0.045), transparent 62%), var(--card);
+}
+
+.membership-plan-featured {
+    border-color: rgba(197, 243, 109, 0.48);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.2);
+}
+
+.membership-plan-tag {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.membership-plan-card h2 {
+    margin-top: 16px;
+    font-size: 38px;
+}
+
+.membership-plan-duration {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.membership-plan-card ul {
+    display: grid;
+    gap: 11px;
+    min-height: 78px;
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.membership-plan-card li {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.membership-plan-card li::before {
+    content: "✓";
+    margin-right: 9px;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.membership-plan-card form,
+.membership-plan-card button {
+    width: 100%;
+}
+
+.membership-plan-card button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+}
+
+.membership-payment-note {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.membership-expiry {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.checkout-page {
+    max-width: 720px;
+}
+
+.checkout-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px;
+}
+
+.checkout-summary h2 {
+    margin-bottom: 8px;
+    font-size: 24px;
+}
+
+.checkout-summary p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.checkout-summary > strong {
+    flex-shrink: 0;
+    color: var(--green);
+    font-family: "Outfit", sans-serif;
+    font-size: 30px;
+}
+
+.checkout-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.checkout-actions .membership-back {
+    margin: 0;
+}
+
+.payment-status {
+    min-height: 24px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   MAIN DASHBOARD CARD
+   ========================================================= */
+
+.dashboard-main-card {
+    padding: 26px;
+
+    margin-bottom: 0;
+}
+
+.dashboard-nutrition-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.8fr) repeat(3, minmax(100px, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.dashboard-calorie-summary,
+.dashboard-macro-stat {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+    padding: 17px;
+    border: 1px solid rgba(197, 243, 109, 0.12);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.dashboard-calorie-numbers {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.dashboard-calorie-numbers strong {
+    color: var(--green);
+    font-family: "Outfit", sans-serif;
+    font-size: 30px;
+}
+
+.dashboard-calorie-numbers span,
+.dashboard-calorie-summary > small,
+.dashboard-macro-stat > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.dashboard-macro-stat > strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 21px;
+}
+
+.dashboard-macro-stat strong small {
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.dashboard-calorie-progress {
+    display: block;
+    width: 100%;
+    height: 7px;
+    border: 0;
+    border-radius: 8px;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.dashboard-calorie-progress::-webkit-progress-bar {
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.dashboard-calorie-progress::-webkit-progress-value,
+.dashboard-calorie-progress::-moz-progress-bar {
+    border-radius: inherit;
+    background: var(--green);
+}
+
+.card-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.card-header h3 {
+    margin: 0;
+}
+
+.card-header p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+
+/* =========================================================
+   QUICK ACTIONS
+   ========================================================= */
+
+.quick-actions {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.action-btn {
+    min-height: 105px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    color: var(--text);
+
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+}
+
+.action-btn:hover {
+    transform: translateY(-5px);
+
+    background: rgba(197, 243, 109, 0.08);
+
+    border-color: rgba(197, 243, 109, 0.3);
+
+    border-color: rgba(46, 232, 138, 0.30);
+}
+
+.action-btn .action-icon {
+    width: 40px;
+    height: 40px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 12px;
+
+    background: rgba(46, 232, 138, 0.10);
+
+    color: var(--green);
+
+    font-size: 20px;
+}
+
+.action-btn strong {
+    font-size: 14px;
+}
+
+.action-btn span {
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FITNESS SUMMARY
+   ========================================================= */
+
+.summary-list {
+    display: grid;
+
+    gap: 13px;
+}
+
+.summary-item {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 13px 15px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.summary-item span:first-child {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.summary-item span:last-child {
+    color: var(--text);
+
+    font-weight: 700;
+
+    font-size: 13px;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   ACHIEVEMENT
+   ========================================================= */
+
+.achievement-content {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+.achievement-icon {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 17px;
+
+    background: rgba(46, 232, 138, 0.10);
+
+    border: 1px solid rgba(46, 232, 138, 0.15);
+
+    font-size: 28px;
+
+    animation: achievementPulse 2.5s infinite;
+}
+
+@keyframes achievementPulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.06);
+    }
+}
+
+.achievement-content h3 {
+    margin-bottom: 4px;
+}
+
+.achievement-content p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   WATER TRACKER
+   ========================================================= */
+
+.water-progress {
+    margin-top: 16px;
+}
+
+.water-number {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 8px;
+}
+
+.water-number strong {
+    color: var(--text);
+
+    font-size: 15px;
+}
+
+.water-number span {
+    color: var(--green);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.progress-track {
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.progress-fill {
+    width: 0;
+
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--green-dark),
+        var(--green-light)
+    );
+
+    transition: width 0.8s ease;
+}
+
+
+/* =========================================================
+   DIET
+   ========================================================= */
+
+.diet-content {
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+.diet-icon {
+    width: 58px;
+    height: 58px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    border-radius: 17px;
+
+    background: rgba(46, 232, 138, 0.10);
+
+    border: 1px solid rgba(46, 232, 138, 0.15);
+
+    font-size: 27px;
+}
+
+.diet-content h3 {
+    margin-bottom: 5px;
+}
+
+.diet-content p {
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   DASHBOARD BUTTON
+   ========================================================= */
+
+.dashboard-btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    margin-top: 17px;
+
+    padding: 10px 15px;
+
+    border-radius: 10px;
+
+    color: #031009;
+
+    background: var(--green);
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease;
+}
+
+.dashboard-btn:hover {
+    background: var(--green-light);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   DASHBOARD FOOTER ACTIONS
+   ========================================================= */
+
+.dashboard-footer-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-top: 25px;
+}
+
+.dashboard-footer-actions a {
+    padding: 11px 18px;
+
+    border-radius: 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    background: rgba(255, 255, 255, 0.035);
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    transition:
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.dashboard-footer-actions a:hover {
+    color: var(--green);
+
+    border-color: rgba(46, 232, 138, 0.25);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   DASHBOARD 3 COLUMN LAYOUT
+   ========================================================= */
+
+.dashboard-layout {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+.dashboard-layout .dashboard-main-card {
+    height: 100%;
+}
+
+.dashboard-layout .card-header {
+    min-height: 58px;
+}
+
+
+/* =========================================================
+   DASHBOARD SPACING
+   ========================================================= */
+
+.dashboard-section + .dashboard-section {
+    margin-top: 22px;
+}
+
+.dashboard-page .page-header {
+    padding: 26px 30px;
+    margin-bottom: 34px;
+    border: 1px solid rgba(197, 243, 109, 0.16);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(197, 243, 109, 0.12), transparent 32%),
+        linear-gradient(115deg, rgba(197, 243, 109, 0.07), rgba(20, 29, 22, 0.9) 58%);
+}
+
+.dashboard-page .page-header h1 {
+    margin-bottom: 8px;
+    font-size: 42px;
+}
+
+.dashboard-page .section-heading h2 {
+    margin-top: 2px;
+}
+
+.dashboard-stats .dashboard-card {
+    min-width: 0;
+}
+
+.dashboard-card > div:last-child {
+    min-width: 0;
+}
+
+.dashboard-card h2,
+.dashboard-layout h2 {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — 950px
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 2px;
+    }
+
+    .nav-links a {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — MOBILE
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .page-wrapper {
+        width: 92%;
+
+        padding: 35px 0;
+    }
+
+    .navbar {
+        min-height: 68px;
+
+        padding: 0 4%;
+    }
+
+    .brand {
+        font-size: 21px;
+    }
+
+    .brand-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-links.open {
+        position: absolute;
+        top: 68px;
+        right: 4%;
+        left: 4%;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        background: rgba(5, 11, 18, 0.98);
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.38);
+    }
+
+    .nav-links.open a {
+        width: 100%;
+        margin: 0;
+        padding: 11px 12px;
+        text-align: left;
+    }
+
+    .nav-links.open .nav-register {
+        text-align: center;
+    }
+
+    .page-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        margin-bottom: 25px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .page-header {
+        align-items: flex-start;
+        padding: 22px;
+        margin-bottom: 28px;
+    }
+
+    .dashboard-page .page-header h1 {
+        font-size: 34px;
+    }
+
+    .dashboard-card {
+        min-height: 125px;
+
+        padding: 19px;
+    }
+
+    .dashboard-card .stat-icon {
+        width: 48px;
+        height: 48px;
+
+        font-size: 21px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 25px;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .action-btn {
+        min-height: 90px;
+    }
+
+    .dashboard-main-card {
+        padding: 20px;
+    }
+
+    .dashboard-nutrition-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-calorie-summary {
+        grid-column: 1 / -1;
+    }
+
+    .membership-pass {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    .membership-brand {
+        margin-bottom: 30px;
+    }
+
+    .membership-qr-wrap {
+        justify-self: center;
+        width: min(230px, 100%);
+    }
+
+    .membership-plan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 22px;
+    }
+
+    .checkout-actions {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .dashboard-footer-actions {
+        flex-direction: column;
+    }
+
+    .dashboard-footer-actions a {
+        text-align: center;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE — SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-card {
+        gap: 12px;
+    }
+
+    .dashboard-card .stat-icon {
+        width: 44px;
+        height: 44px;
+
+        border-radius: 12px;
+
+        font-size: 19px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 22px;
+    }
+
+    .achievement-content,
+    .diet-content {
+        align-items: flex-start;
+    }
+
+    .achievement-icon,
+    .diet-icon {
+        width: 50px;
+        height: 50px;
+
+        border-radius: 14px;
+
+        font-size: 23px;
+    }
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--green);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* =========================================================
+   FINAL DASHBOARD LAYOUT FIX
+   ========================================================= */
+
+.dashboard-layout {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: stretch;
+}
+
+.dashboard-layout .dashboard-main-card {
+    height: 100%;
+}
+
+.dashboard-layout .card-header {
+    min-height: 58px;
+}
+
+.dashboard-section + .dashboard-section {
+    margin-top: 22px;
+}
+
+.dashboard-page .page-header {
+    padding: 26px 30px;
+    margin-bottom: 34px;
+    border: 1px solid rgba(197, 243, 109, 0.16);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(197, 243, 109, 0.12), transparent 32%),
+        linear-gradient(115deg, rgba(197, 243, 109, 0.07), rgba(20, 29, 22, 0.9) 58%);
+}
+
+.dashboard-page .page-header h1 {
+    margin-bottom: 8px;
+    font-size: 42px;
+}
+
+.dashboard-page .page-header h1 span {
+    color: var(--green);
+}
+
+.dashboard-welcome-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.welcome-workout-count {
+    display: grid;
+    gap: 2px;
+    padding-left: 22px;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.welcome-workout-count span {
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.welcome-workout-count strong {
+    color: var(--text);
+    font-family: "Outfit", sans-serif;
+    font-size: 25px;
+    line-height: 1.1;
+}
+
+.dashboard-page .section-heading h2 {
+    margin-top: 2px;
+}
+
+.dashboard-stats .dashboard-card {
+    min-width: 0;
+}
+
+.dashboard-card > div:last-child {
+    min-width: 0;
+}
+
+.dashboard-card h2,
+.dashboard-layout h2 {
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 1050px) {
+
+    .dashboard-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 700px) {
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-page .page-header {
+        align-items: flex-start;
+        padding: 22px;
+        margin-bottom: 28px;
+    }
+
+    .dashboard-welcome-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .welcome-workout-count {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+}
+
+/* =========================================================
+   LOGIN PAGE — FINAL SEQUENCE FIX
+   ========================================================= */
+
+.login-page {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* Login Header MUST be vertical */
+.login-card .card-header {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    text-align: center !important;
+    gap: 0 !important;
+    margin-bottom: 25px !important;
+}
+
+/* Welcome Back */
+.login-card .card-header .eyebrow {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+}
+
+/* Login to Fit Plus */
+.login-card .card-header h2 {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+}
+
+/* Description */
+.login-card .card-header p:last-child {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+/* Login Form */
+.login-card .form-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 16px !important;
+    margin-top: 0 !important;
+}
+
+/* Each field */
+.login-card .field-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Labels */
+.login-card .field-group label {
+    display: block !important;
+    width: 100% !important;
+    color: #cbd7d2 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+/* Inputs */
+.login-card input {
+    display: block !important;
+    width: 100% !important;
+}
+
+/* Password */
+.login-password-wrapper {
+    position: relative !important;
+    width: 100% !important;
+}
+
+.login-password-wrapper input {
+    width: 100% !important;
+    padding-right: 48px !important;
+}
+
+.login-password-toggle {
+    position: absolute !important;
+    right: 10px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--muted) !important;
+    padding: 5px !important;
+    font-size: 17px !important;
+}
+
+/* Login Button */
+.login-card .login-btn {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin-top: 4px !important;
+}
+
+/* Bottom links */
+.login-card .login-links {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+    gap: 15px !important;
+}
+
+.login-card .login-links a {
+    color: var(--green) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+.login-card .login-links a:hover {
+    color: var(--green-light) !important;
+}
+
+
+/* Mobile Login */
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 20px 0;
+    }
+
+    .login-card {
+        padding: 23px 18px;
+    }
+
+    .login-card .login-links {
+        flex-direction: column !important;
+        justify-content: center !important;
+        text-align: center !important;
+    }
+
+}
+
+/* =========================================================
+   DIET PAGE — PROPER BOX SEQUENCE FIX
+   ========================================================= */
+
+.diet-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    width: 100%;
+}
+
+.diet-layout .panel {
+    width: 100%;
+    padding: 28px;
+    overflow: hidden;
+}
+
+.diet-layout .panel h2 {
+    margin: 0 0 18px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Diet points MUST stay inside the box */
+.diet-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+}
+
+.diet-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 0;
+    margin: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.diet-list li::before {
+    content: "•";
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+    line-height: 1.5;
+}
+
+.diet-list li strong {
+    color: var(--text);
+    flex-shrink: 0;
+}
+
+.diet-list li span {
+    color: var(--text);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Profile Summary */
+.diet-layout .summary-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100%;
+}
+
+.diet-layout .summary-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.diet-layout .summary-list li:last-child {
+    border-bottom: none;
+}
+
+.diet-layout .summary-list li span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.diet-layout .summary-list li strong {
+    color: var(--text);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.diet-overview {
+    grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.8fr);
+    align-items: start;
+}
+
+.diet-goal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 22px 26px;
+    border: 1px solid var(--border);
+    background: linear-gradient(110deg, rgba(197, 243, 109, 0.08), transparent 68%), var(--card);
+}
+
+.diet-goal-bar .eyebrow {
+    margin-bottom: 4px;
+}
+
+.diet-goal-bar h2 {
+    font-size: 24px;
+}
+
+.diet-goal-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.diet-goal-form label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.diet-goal-form select {
+    min-width: 185px;
+}
+
+.diet-calorie-target {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0 0 12px;
+}
+
+.diet-calorie-target strong {
+    color: var(--green);
+    font-family: "Outfit", sans-serif;
+    font-size: 34px;
+}
+
+.diet-calorie-target span,
+.diet-disclaimer {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.diet-disclaimer {
+    margin-top: 16px;
+    line-height: 1.6;
+}
+
+.diet-tracker {
+    margin-top: 36px;
+}
+
+.diet-tracker-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.diet-tracker-heading h2 {
+    font-size: 28px;
+}
+
+.diet-tracker-heading > span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.nutrition-totals {
+    display: grid;
+    grid-template-columns: 2fr repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.nutrition-total {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card);
+}
+
+.nutrition-total > span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.nutrition-total > strong {
+    font-family: "Outfit", sans-serif;
+    font-size: 24px;
+}
+
+.nutrition-total strong small {
+    color: var(--muted);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.nutrition-total-calories > strong {
+    color: var(--green);
+}
+
+.nutrition-total-calories > small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.calorie-progress {
+    display: block;
+    width: 100%;
+    height: 6px;
+    overflow: hidden;
+    margin: 3px 0;
+    border: 0;
+    border-radius: 8px;
+    appearance: none;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.calorie-progress::-webkit-progress-bar {
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.calorie-progress::-webkit-progress-value {
+    background: var(--green);
+    transition: width 0.55s ease;
+}
+
+.calorie-progress::-moz-progress-bar {
+    border-radius: inherit;
+    background: var(--green);
+    transition: width 0.55s ease;
+}
+
+.food-log-form {
+    margin-bottom: 16px;
+    padding: 22px;
+}
+
+.food-form-heading {
+    margin-bottom: 18px;
+}
+
+.food-form-heading h3 {
+    margin-bottom: 4px;
+}
+
+.food-form-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.food-form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+    gap: 14px;
+}
+
+.food-form-grid .field-group {
+    min-width: 0;
+}
+
+.food-form-grid input,
+.food-form-grid select {
+    width: 100%;
+}
+
+.food-add-button {
+    min-height: 46px;
+}
+
+.food-log-list {
+    display: grid;
+    gap: 9px;
+}
+
+.food-log-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 18px;
+}
+
+.food-log-meal {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.food-log-row h3 {
+    margin: 2px 0;
+    font-size: 16px;
+}
+
+.food-log-row small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.food-log-calories {
+    white-space: nowrap;
+}
+
+.food-remove-button {
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+}
+
+.food-remove-button:hover {
+    color: var(--danger);
+}
+
+.food-log-empty {
+    padding: 24px;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+
+    .diet-layout .panel {
+        padding: 20px;
+    }
+
+    .diet-list li {
+        align-items: flex-start;
+    }
+
+    .diet-list li strong {
+        flex-shrink: 1;
+    }
+
+    .diet-layout .summary-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .diet-layout .summary-list li strong {
+        text-align: left;
+    }
+
+    .diet-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .diet-goal-bar,
+    .diet-goal-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .diet-goal-form select {
+        min-width: 0;
+    }
+
+    .nutrition-totals {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .food-form-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .food-add-button {
+        grid-column: 1 / -1;
+    }
+
+    .food-log-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .food-log-row > form {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+}
+
+.admin-diet-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.admin-records-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin-records-page > .page-header {
+    margin-bottom: 22px;
+}
+
+.admin-records-page .admin-records-card {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 22px;
+    overflow: hidden;
+}
+
+.admin-records-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.admin-records-table {
+    width: 100%;
+    min-width: 820px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.admin-records-table th,
+.admin-records-table td {
+    padding: 13px 14px;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.admin-users-page .admin-records-table th:nth-child(1),
+.admin-users-page .admin-records-table td:nth-child(1) {
+    width: 18%;
+}
+
+.admin-users-page .admin-records-table th:nth-child(2),
+.admin-users-page .admin-records-table td:nth-child(2) {
+    width: 28%;
+}
+
+.admin-users-page .admin-records-table th:nth-child(3),
+.admin-users-page .admin-records-table td:nth-child(3) {
+    width: 12%;
+}
+
+.admin-users-page .admin-records-table th:nth-child(4),
+.admin-users-page .admin-records-table td:nth-child(4) {
+    width: 18%;
+}
+
+.admin-users-page .admin-records-table th:nth-child(5),
+.admin-users-page .admin-records-table td:nth-child(5) {
+    width: 24%;
+}
+
+.admin-workouts-page .admin-records-table th:nth-child(1),
+.admin-workouts-page .admin-records-table td:nth-child(1) {
+    width: 24%;
+}
+
+.admin-workouts-page .admin-records-table th:nth-child(2),
+.admin-workouts-page .admin-records-table td:nth-child(2) {
+    width: 15%;
+}
+
+.admin-workouts-page .admin-records-table th:nth-child(3),
+.admin-workouts-page .admin-records-table td:nth-child(3) {
+    width: 24%;
+}
+
+.admin-workouts-page .admin-records-table th:nth-child(4),
+.admin-workouts-page .admin-records-table td:nth-child(4) {
+    width: 15%;
+}
+
+.admin-workouts-page .admin-records-table th:nth-child(5),
+.admin-workouts-page .admin-records-table td:nth-child(5) {
+    width: 22%;
+}
+
+.admin-record-actions {
+    white-space: normal;
+}
+
+.admin-users-page .admin-record-actions {
+    white-space: normal;
+}
+
+.admin-users-page .admin-user-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-users-page .admin-user-actions a,
+.admin-users-page .admin-user-actions button {
+    width: auto;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 11px;
+}
+
+.admin-users-page .admin-record-actions form {
+    margin: 0;
+}
+
+.admin-diet-page > .page-header {
+    margin-bottom: 22px;
+}
+
+.admin-diet-page .admin-diet-form-card,
+.admin-diet-page .admin-diet-table-card {
+    width: 100%;
+    max-width: none;
+    margin: 0 0 20px;
+    padding: 24px;
+}
+
+.admin-diet-page .admin-diet-form-card {
+    overflow: visible;
+}
+
+.admin-diet-section-heading {
+    margin-bottom: 18px;
+}
+
+.admin-diet-section-heading .eyebrow {
+    margin-bottom: 5px;
+}
+
+.admin-diet-section-heading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.admin-diet-page .admin-diet-form-card .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.admin-diet-page .admin-diet-form-card .field-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.admin-diet-page .admin-diet-form-card input {
+    width: 100%;
+}
+
+.admin-diet-page .admin-diet-form-card button[type="submit"] {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-width: 160px;
+}
+
+.admin-diet-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+}
+
+.admin-diet-table {
+    width: 100%;
+    min-width: 720px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.admin-diet-table th,
+.admin-diet-table td {
+    padding: 13px 14px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-diet-table th:nth-child(1),
+.admin-diet-table td:nth-child(1) {
+    width: 14%;
+}
+
+.admin-diet-table th:nth-child(2),
+.admin-diet-table td:nth-child(2),
+.admin-diet-table th:nth-child(3),
+.admin-diet-table td:nth-child(3),
+.admin-diet-table th:nth-child(4),
+.admin-diet-table td:nth-child(4) {
+    width: 23%;
+}
+
+.admin-diet-table th:nth-child(5),
+.admin-diet-table td:nth-child(5) {
+    width: 17%;
+}
+
+.admin-diet-table td {
+    overflow-wrap: anywhere;
+    line-height: 1.55;
+}
+
+.admin-diet-table td form {
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .admin-diet-page .admin-diet-form-card,
+    .admin-diet-page .admin-diet-table-card {
+        padding: 18px;
+    }
+
+    .admin-diet-page .admin-diet-form-card .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-diet-page .admin-diet-form-card button[type="submit"] {
+        grid-column: auto;
+    }
+
+    .admin-records-page .admin-records-card {
+        padding: 16px;
+    }
+}
+
+/* =========================================================
+   RESET PASSWORD PAGE — FINAL FIX
+   ========================================================= */
+
+.reset-page {
+    width: 100%;
+    min-height: calc(100vh - 76px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px 50px;
+    box-sizing: border-box;
+}
+
+.reset-page .auth-card {
+    width: 100%;
+    max-width: 480px;
+
+    margin: 0 auto;
+    box-sizing: border-box;
+
+    padding: 0;
+}
+
+.reset-page .card-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    text-align: center;
+
+    padding: 30px 30px 18px;
+    margin-bottom: 0;
+
+    box-sizing: border-box;
+}
+
+.reset-page .auth-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.reset-page .eyebrow {
+    width: 100%;
+    margin: 0 0 8px 0;
+    text-align: center;
+}
+
+.reset-page .card-header h2 {
+    width: 100%;
+    margin: 0 0 8px 0;
+    text-align: center;
+}
+
+.reset-page .card-header p:last-child {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+.reset-page .card-body {
+    width: 100%;
+    padding: 0 30px 30px;
+    box-sizing: border-box;
+}
+
+.reset-page form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.reset-page .form-group {
+    width: 100%;
+    margin-bottom: 18px;
+}
+
+.reset-page .form-group label {
+    display: block;
+    width: 100%;
+    margin-bottom: 7px;
+}
+
+.reset-page input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.reset-page .reset-btn {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 4px;
+}
+
+.reset-page .back-login {
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.reset-page .back-login a {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.reset-page .back-login a:hover {
+    color: var(--green-light);
+}
+
+
+/* =========================================================
+   RESET PASSWORD — MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .reset-page {
+        min-height: calc(100vh - 68px);
+        padding: 25px 15px 40px;
+    }
+
+    .reset-page .auth-card {
+        max-width: 100%;
+    }
+
+    .reset-page .card-header {
+        padding: 25px 20px 18px;
+    }
+
+    .reset-page .card-body {
+        padding: 0 20px 25px;
+    }
+
+    .reset-page .auth-icon {
+        font-size: 36px;
+    }
+}
+
+/* =========================================================
+   FORGOT PASSWORD PAGE — FINAL FIX
+   ========================================================= */
+
+.forgot-password-card {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+/* Header */
+.forgot-password-card .card-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    text-align: center !important;
+    margin-bottom: 25px !important;
+    gap: 0 !important;
+}
+
+/* Lock Icon */
+.forgot-password-card .auth-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    border-radius: 17px;
+    background: rgba(46, 232, 138, 0.10);
+    border: 1px solid rgba(46, 232, 138, 0.15);
+    font-size: 28px;
+}
+
+/* Account Recovery */
+.forgot-password-card .eyebrow {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 8px 0 !important;
+    text-align: center !important;
+}
+
+/* Heading */
+.forgot-password-card .card-header h2 {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 0 10px 0 !important;
+    text-align: center !important;
+}
+
+/* Description */
+.forgot-password-card .card-header .muted {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    text-align: center !important;
+}
+
+/* Form */
+.forgot-password-card .form-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 16px !important;
+    margin: 0 !important;
+}
+
+/* Field */
+.forgot-password-card .field-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 8px !important;
+    margin: 0 !important;
+}
+
+/* Label */
+.forgot-password-card .field-group label {
+    display: block !important;
+    width: 100% !important;
+    color: #cbd7d2 !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+}
+
+/* Email Input */
+.forgot-password-card .field-group input {
+    display: block !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    padding: 13px 15px !important;
+    color: var(--text) !important;
+    background: rgba(0, 0, 0, 0.35) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 11px !important;
+    outline: none !important;
+    box-sizing: border-box !important;
+}
+
+.forgot-password-card .field-group input::placeholder {
+    color: #7f918a !important;
+}
+
+.forgot-password-card .field-group input:focus {
+    border-color: var(--green) !important;
+    box-shadow: 0 0 0 3px rgba(46, 232, 138, 0.10) !important;
+}
+
+/* Reset Button */
+.forgot-password-card .full-width {
+    display: flex !important;
+    width: 100% !important;
+    min-height: 48px !important;
+    margin-top: 2px !important;
+}
+
+/* Bottom Link */
+.forgot-password-card .auth-links {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.forgot-password-card .auth-links p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.forgot-password-card .auth-links a {
+    color: var(--green);
+    font-weight: 700;
+    transition: color 0.25s ease;
+}
+
+.forgot-password-card .auth-links a:hover {
+    color: var(--green-light);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .forgot-password-card {
+        max-width: 100%;
+        padding: 24px 20px;
+    }
+
+    .forgot-password-card .card-header {
+        margin-bottom: 22px !important;
+    }
+
+    .forgot-password-card .auth-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 25px;
+    }
+
+    .forgot-password-card .card-header h2 {
+        font-size: 30px;
+    }
+}
+
+/* =========================================================
+   FITPULSE — MEDIUM + PROFESSIONAL PAGE LAYOUT
+   ========================================================= */
+
+/* Main content - medium width */
+.page-wrapper {
+    width: min(960px, calc(100% - 40px));
+    max-width: 960px;
+    margin: 0 auto;
+    min-height: calc(100vh - 160px);
+    padding: 45px 0 55px;
+}
+
+/* Dashboard can be slightly wider */
+.dashboard-page {
+    width: min(1050px, calc(100% - 40px));
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 45px 0 55px;
+}
+
+/* Headings */
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+.page-header h2 {
+    font-size: 32px;
+}
+
+/* All normal cards */
+.page-wrapper .card,
+.dashboard-page .card {
+    border-radius: 18px;
+}
+
+/* Forms should not become full screen */
+.page-wrapper form {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* Inputs medium and clean */
+.page-wrapper input,
+.page-wrapper select,
+.page-wrapper textarea {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* Form labels */
+.page-wrapper .form-group {
+    margin-bottom: 16px;
+}
+
+/* Buttons */
+.page-wrapper .btn {
+    min-width: 130px;
+}
+
+/* Progress/stat cards */
+.stats-grid {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* Two column sections */
+.grid-2 {
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Three column sections */
+.grid-3 {
+    max-width: 1050px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Tables - professional medium size */
+.table-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+/* Table text slightly compact */
+.table-wrapper th,
+.table-wrapper td {
+    padding: 12px 14px;
+    white-space: nowrap;
+}
+
+/* Login / Register */
+.auth-shell {
+    min-height: calc(100vh - 150px);
+    padding: 35px 20px;
+}
+
+.auth-card {
+    width: min(470px, 100%);
+    max-width: 470px;
+    padding: 32px;
+    margin: 0 auto;
+}
+
+/* Better spacing for auth fields */
+.auth-card .form-group {
+    margin-bottom: 17px;
+}
+
+.auth-card input,
+.auth-card select {
+    width: 100%;
+}
+
+/* Water / BMI / Profile / Workout cards */
+.profile-page,
+.water-page,
+.progress-page,
+.workout-page,
+.bmi-page,
+.diet-page {
+    width: min(960px, calc(100% - 40px));
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* Main content cards inside feature pages */
+.profile-page .card,
+.water-page .card,
+.progress-page .card,
+.workout-page .card,
+.bmi-page .card,
+.diet-page .card {
+    width: 100%;
+}
+
+/* Don't stretch form sections unnecessarily */
+.profile-page form,
+.water-page form,
+.progress-page form,
+.workout-page form,
+.bmi-page form,
+.diet-page form {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+
+    .page-wrapper,
+    .dashboard-page,
+    .profile-page,
+    .water-page,
+    .progress-page,
+    .workout-page,
+    .bmi-page,
+    .diet-page {
+        width: calc(100% - 28px);
+        max-width: none;
+        padding: 30px 0 40px;
+    }
+
+    .page-header h1 {
+        font-size: 34px;
+    }
+
+    .auth-shell {
+        padding: 25px 14px;
+    }
+
+    .auth-card {
+        width: 100%;
+        padding: 25px 20px;
+    }
+
+    .stats-grid,
+    .grid-2,
+    .grid-3 {
+        width: 100%;
+        max-width: none;
+    }
+}
+
+/* ================================
+   WEIGHT HISTORY TABLE
+================================ */
+
+.weight-history {
+    width: 100%;
+    margin-top: 25px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.weight-history th {
+    text-align: left;
+    padding: 14px 24px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.weight-history td {
+    padding: 16px 24px;
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* Separate columns */
+.weight-history th:nth-child(1),
+.weight-history td:nth-child(1) {
+    min-width: 150px;
+}
+
+.weight-history th:nth-child(2),
+.weight-history td:nth-child(2) {
+    min-width: 140px;
+}
+
+.weight-history th:nth-child(3),
+.weight-history td:nth-child(3) {
+    min-width: 220px;
+}
+
+/* Better row separation */
+.weight-history tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Note should stay readable */
+.weight-history td:last-child {
+    line-height: 1.5;
+    white-space: normal;
+}
+
+/* Weight History - smaller */
+.weight-history {
+    max-width: 850px;
+    margin: 20px auto;
+}
+
+.weight-history th {
+    padding: 10px 18px;
+    font-size: 13px;
+}
+
+.weight-history td {
+    padding: 12px 18px;
+    font-size: 14px;
+}
+
+.weight-history th:nth-child(1),
+.weight-history td:nth-child(1) {
+    min-width: 120px;
+}
+
+.weight-history th:nth-child(2),
+.weight-history td:nth-child(2) {
+    min-width: 110px;
+}
+
+.weight-history th:nth-child(3),
+.weight-history td:nth-child(3) {
+    min-width: 180px;
+}
+
+/* =========================================================
+   FITPULSE — PROGRESS PAGE FIX
+   ========================================================= */
+
+/* 1. Stats boxes વચ્ચે proper space */
+.progress-page .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    width: 100%;
+}
+
+/* Each box */
+.progress-page .stats-grid .card {
+    min-width: 0;
+    padding: 18px 20px;
+}
+
+/* 2. Weight History section smaller */
+.progress-page .weight-history {
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto 0;
+}
+
+/* Weight History heading */
+.progress-page .weight-history h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* 3. Date / Weight / Note spacing */
+.progress-page .weight-history table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.progress-page .weight-history th,
+.progress-page .weight-history td {
+    padding: 11px 22px;
+    text-align: left;
+}
+
+.progress-page .weight-history th:nth-child(1),
+.progress-page .weight-history td:nth-child(1) {
+    width: 25%;
+}
+
+.progress-page .weight-history th:nth-child(2),
+.progress-page .weight-history td:nth-child(2) {
+    width: 25%;
+}
+
+.progress-page .weight-history th:nth-child(3),
+.progress-page .weight-history td:nth-child(3) {
+    width: 50%;
+}
+
+/* Row spacing */
+.progress-page .weight-history tbody tr {
+    height: 48px;
+}
+
+/* Note readable */
+.progress-page .weight-history td:last-child {
+    padding-left: 28px;
+    white-space: normal;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+    .progress-page .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .progress-page .weight-history {
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .progress-page .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .progress-page .weight-history th,
+    .progress-page .weight-history td {
+        padding: 10px 14px;
+    }
+}
+
+/* =========================================================
+   PROGRESS PAGE — FINAL UI FIX
+   ========================================================= */
+
+/* Stats boxes વચ્ચે proper space */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 20px;
+}
+
+/* દરેક stats box થોડું compact */
+.stats-grid .stat-card {
+    padding: 18px 20px;
+    min-width: 0;
+}
+
+/* =========================================================
+   WEIGHT HISTORY — SMALL + CLEAN
+   ========================================================= */
+
+.table-card {
+    width: 90%;
+    max-width: 850px;
+    margin: 22px auto 0;
+    padding: 22px;
+}
+
+/* Weight History heading */
+.table-card h2 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+/* Table */
+.table-card .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Date / Weight / Note વચ્ચે space */
+.table-card .data-table th,
+.table-card .data-table td {
+    padding: 11px 20px;
+    text-align: left;
+}
+
+/* Date column */
+.table-card .data-table th:nth-child(1),
+.table-card .data-table td:nth-child(1) {
+    width: 25%;
+    padding-right: 30px;
+}
+
+/* Weight column */
+.table-card .data-table th:nth-child(2),
+.table-card .data-table td:nth-child(2) {
+    width: 25%;
+    padding-left: 20px;
+    padding-right: 30px;
+}
+
+/* Note column */
+.table-card .data-table th:nth-child(3),
+.table-card .data-table td:nth-child(3) {
+    width: 50%;
+    padding-left: 25px;
+}
+
+/* Row height */
+.table-card .data-table tbody tr {
+    height: 45px;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .table-card {
+        width: 100%;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-card h2 {
+        font-size: 23px;
+    }
+
+    .table-card .data-table th,
+    .table-card .data-table td {
+        padding: 9px 12px;
+    }
+}
+
+
+/* =========================================================
+   FITPULSE — PROGRESS PAGE FINAL DESIGN
+   ========================================================= */
+
+/* ---------- TOP FORM BOX ---------- */
+.form-card.wide-card {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto 22px;
+    padding: 26px;
+}
+
+.form-card.wide-card .form-grid {
+    gap: 15px !important;
+}
+
+.form-card.wide-card .field-group {
+    width: 100%;
+}
+
+.form-card.wide-card input {
+    width: 100%;
+}
+
+/* ---------- 4 STAT BOXES ---------- */
+.progress-page .stats-grid,
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px !important;
+    width: 100%;
+    margin: 0 auto 22px;
+}
+
+.stats-grid .stat-card {
+    min-width: 0;
+    padding: 18px 20px;
+    border-radius: 16px;
+}
+
+/* ---------- WEIGHT HISTORY ---------- */
+.table-card {
+    width: 88%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px 22px;
+    border-radius: 16px;
+}
+
+/* Heading smaller */
+.table-card h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+/* ---------- TABLE ---------- */
+.table-card .data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+
+.table-card .data-table th {
+    font-size: 13px;
+    padding: 9px 16px;
+    text-align: left;
+}
+
+.table-card .data-table td {
+    font-size: 14px;
+    padding: 11px 16px;
+    text-align: left;
+}
+
+/* DATE */
+.table-card .data-table th:nth-child(1),
+.table-card .data-table td:nth-child(1) {
+    width: 27%;
+    padding-right: 25px;
+}
+
+/* WEIGHT */
+.table-card .data-table th:nth-child(2),
+.table-card .data-table td:nth-child(2) {
+    width: 23%;
+    padding-left: 22px;
+    padding-right: 25px;
+}
+
+/* NOTE */
+.table-card .data-table th:nth-child(3),
+.table-card .data-table td:nth-child(3) {
+    width: 50%;
+    padding-left: 25px;
+}
+
+/* Row separation */
+.table-card .data-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.table-card .data-table td {
+    vertical-align: middle;
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 800px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px !important;
+    }
+
+    .table-card {
+        width: 100%;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-card h2 {
+        font-size: 23px;
+    }
+
+    .table-card .data-table th,
+    .table-card .data-table td {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+}
+
+/* NOTE AND SAVE PROGRESS GAP */
+.progress-page form .field-group:last-of-type {
+    margin-bottom: 30px !important;
+}
+
+.progress-page form button[type="submit"],
+.progress-page form .btn {
+    margin-top: 15px !important;
+    display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dashboard-section,
+    .dashboard-card {
+        animation: none !important;
+    }
+
+    .dashboard-card,
+    .action-btn {
+        transition: none !important;
+    }
+}
+
+.attendance-card {
+    background: linear-gradient(125deg, rgba(197, 243, 109, 0.045), transparent 58%), var(--card);
+}
+
+.attendance-calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+    max-width: 560px;
+}
+
+.workout-history-card {
+    width: 100%;
+    max-width: 1200px;
+    margin: 22px auto 0;
+    padding: 14px;
+}
+
+.workout-history-table-wrap {
+    width: 100%;
+    min-width: 0;
+}
+
+.workout-history-card .workout-history-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.workout-history-card .workout-history-table th,
+.workout-history-card .workout-history-table td {
+    padding: 10px 7px;
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.workout-history-card .workout-history-table th {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.workout-history-card .workout-history-table td {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+}
+
+.workout-history-card .workout-history-table th:nth-child(1),
+.workout-history-card .workout-history-table td:nth-child(1) { width: 12%; }
+.workout-history-card .workout-history-table th:nth-child(2),
+.workout-history-card .workout-history-table td:nth-child(2) { width: 9%; }
+.workout-history-card .workout-history-table th:nth-child(3),
+.workout-history-card .workout-history-table td:nth-child(3) { width: 16%; }
+.workout-history-card .workout-history-table th:nth-child(4),
+.workout-history-card .workout-history-table td:nth-child(4) { width: 6%; }
+.workout-history-card .workout-history-table th:nth-child(5),
+.workout-history-card .workout-history-table td:nth-child(5) { width: 6%; }
+.workout-history-card .workout-history-table th:nth-child(6),
+.workout-history-card .workout-history-table td:nth-child(6) { width: 11%; }
+.workout-history-card .workout-history-table th:nth-child(7),
+.workout-history-card .workout-history-table td:nth-child(7) { width: 10%; }
+.workout-history-card .workout-history-table th:nth-child(8),
+.workout-history-card .workout-history-table td:nth-child(8) { width: 19%; }
+.workout-history-card .workout-history-table th:nth-child(9),
+.workout-history-card .workout-history-table td:nth-child(9) { width: 11%; }
+
+.workout-history-card .workout-history-action form {
+    margin: 0;
+}
+
+.page-wrapper .workout-history-card .workout-history-action .btn {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 8px 6px;
+    white-space: normal;
+}
+
+@media (max-width: 900px) {
+    .workout-history-card {
+        padding: 10px;
+    }
+
+    .workout-history-card .workout-history-table th,
+    .workout-history-card .workout-history-table td {
+        padding: 8px 4px;
+        font-size: 11px;
+    }
+
+    .workout-history-card .workout-history-table th {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 600px) {
+    .workout-history-table-wrap {
+        overflow-x: auto;
+    }
+
+    .workout-history-card .workout-history-table {
+        min-width: 620px;
+    }
+}
+
+.attendance-weekday {
+    padding: 6px 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.attendance-day {
+    position: relative;
+    display: grid;
+    width: 100%;
+    min-height: 42px;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.attendance-day.attended {
+    border-color: var(--green);
+    background: var(--green);
+    color: #0c100d;
+    font-weight: 800;
+    box-shadow: 0 5px 14px rgba(197, 243, 109, 0.2);
+}
+
+.attendance-day.attended small {
+    position: absolute;
+    right: 4px;
+    bottom: 1px;
+    color: #0c100d;
+    font-size: 9px;
+    font-weight: 900;
+}
+
+.attendance-day.today {
+    outline: 2px solid var(--green);
+    outline-offset: 1px;
+}
+
+.attendance-day.future {
+    opacity: 0.42;
+}
+
+.attendance-day.empty {
+    border-color: transparent;
+    background: transparent;
+}
+
+.attendance-legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.attendance-legend span {
+    width: 10px;
+    height: 10px;
+    border: 1px solid rgba(197, 243, 109, 0.45);
+    border-radius: 3px;
+    background: rgba(197, 243, 109, 0.2);
+}
+
+.admin-users-page .admin-records-card .admin-records-table th:nth-child(1),
+.admin-users-page .admin-records-card .admin-records-table td:nth-child(1) { width: 18%; }
+.admin-users-page .admin-records-card .admin-records-table th:nth-child(2),
+.admin-users-page .admin-records-card .admin-records-table td:nth-child(2) { width: 28%; }
+.admin-users-page .admin-records-card .admin-records-table th:nth-child(3),
+.admin-users-page .admin-records-card .admin-records-table td:nth-child(3) { width: 12%; }
+.admin-users-page .admin-records-card .admin-records-table th:nth-child(4),
+.admin-users-page .admin-records-card .admin-records-table td:nth-child(4) { width: 18%; }
+.admin-users-page .admin-records-card .admin-records-table th:nth-child(5),
+.admin-users-page .admin-records-card .admin-records-table td:nth-child(5) { width: 24%; }
+
+.admin-workouts-page .admin-records-card .admin-records-table th:nth-child(1),
+.admin-workouts-page .admin-records-card .admin-records-table td:nth-child(1) { width: 24%; }
+.admin-workouts-page .admin-records-card .admin-records-table th:nth-child(2),
+.admin-workouts-page .admin-records-card .admin-records-table td:nth-child(2) { width: 15%; }
+.admin-workouts-page .admin-records-card .admin-records-table th:nth-child(3),
+.admin-workouts-page .admin-records-card .admin-records-table td:nth-child(3) { width: 24%; }
+.admin-workouts-page .admin-records-card .admin-records-table th:nth-child(4),
+.admin-workouts-page .admin-records-card .admin-records-table td:nth-child(4) { width: 15%; }
+.admin-workouts-page .admin-records-card .admin-records-table th:nth-child(5),
+.admin-workouts-page .admin-records-card .admin-records-table td:nth-child(5) { width: 22%; }

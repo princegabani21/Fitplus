@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Admin Dashboard{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">ADMIN</p>
+        <h1>Dashboard Overview</h1>
+    </div>
+</section>
+
+<div class="stats-grid">
+    <div class="card stat-card"><span>Total Users</span><strong>{{ total_users }}</strong></div>
+    <div class="card stat-card"><span>Total Workouts</span><strong>{{ total_workouts }}</strong></div>
+    <div class="card stat-card"><span>Total Diet Plans</span><strong>{{ total_diet_plans }}</strong></div>
+    <div class="card stat-card"><span>Active Users</span><strong>{{ active_users }}</strong></div>
+    <div class="card stat-card"><span>Admins</span><strong>{{ total_admins }}</strong></div>
+</div>
+
+<div class="quick-actions admin-actions">
+    <a href="{{ url_for('admin_users') }}" class="action-btn">All Users</a>
+    <a href="{{ url_for('admin_workouts') }}" class="action-btn">Workout Records</a>
+    <a href="{{ url_for('admin_diet') }}" class="action-btn">Diet Records</a>
+</div>
+{% endblock %}

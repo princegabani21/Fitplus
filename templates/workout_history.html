@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Workout History{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">WORKOUTS</p>
+        <h1>Workout History</h1>
+    </div>
+    <a href="{{ url_for('workout') }}" class="btn btn-primary">Add New Workout</a>
+</section>
+
+<section class="card table-card workout-history-card">
+    <div class="workout-history-table-wrap">
+        <table class="data-table workout-history-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Exercise</th>
+                    <th>Sets</th>
+                    <th>Reps</th>
+                    <th>Duration</th>
+                    <th>Calories</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+        {% for workout in workouts %}
+                <tr>
+                    <td>{{ workout.date }}</td>
+                    <td>{{ workout.time }}</td>
+                    <td>{{ workout.exercise }}</td>
+                    <td>{{ workout.sets }}</td>
+                    <td>{{ workout.reps }}</td>
+                    <td>{{ workout.duration }} min</td>
+                    <td>{{ workout.calories_burned or 0 }}</td>
+                    <td>{{ workout.notes or '-' }}</td>
+                    <td class="workout-history-action">
+                    <form method="POST" action="{{ url_for('delete_workout', workout_id=workout._id) }}" onsubmit="return confirm('Delete this workout?');">
+                        <button type="submit" class="btn btn-danger small">Delete</button>
+                    </form>
+                    </td>
+                </tr>
+        {% else %}
+                <tr>
+                    <td colspan="9" class="empty-state">No workouts logged yet.</td>
+                </tr>
+        {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

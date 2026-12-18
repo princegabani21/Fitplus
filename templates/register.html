@@ -1,0 +1,981 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Register{% endblock %}
+
+{% block content %}
+
+<div class="auth-shell register-page">
+
+    <div class="register-glow glow-one"></div>
+    <div class="register-glow glow-two"></div>
+
+    <div class="auth-card card register-card">
+
+        <!-- Header -->
+        <div class="card-header text-center register-header">
+
+            <div class="register-icon">
+                💚
+            </div>
+
+            <p class="eyebrow">CREATE ACCOUNT</p>
+
+            <h2>Join FitPluse</h2>
+
+            <p class="register-subtitle">
+                Create your account and start your fitness journey.
+            </p>
+
+        </div>
+
+
+        <!-- Register Form -->
+        <form method="POST" class="register-form">
+
+            <!-- Full Name -->
+            <div class="field-group animated-field">
+                <label for="name">👤 Full Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                >
+            </div>
+
+
+            <!-- Email -->
+            <div class="field-group animated-field">
+                <label for="email">✉️ Email Address</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+
+            <!-- Password -->
+            <div class="field-group animated-field">
+
+                <label for="password">🔒 Password</label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('password', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+                <div class="password-strength">
+
+                    <div class="strength-bar">
+                        <span id="strengthBar"></span>
+                    </div>
+
+                    <small id="strengthText">
+                        Use 8+ characters for a strong password
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- Confirm Password -->
+            <div class="field-group animated-field">
+
+                <label for="confirm_password">
+                    🔐 Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        onclick="togglePassword('confirm_password', this)"
+                    >
+                        👁
+                    </button>
+
+                </div>
+
+                <small id="matchText" class="match-text"></small>
+
+            </div>
+
+
+            <!-- Register Button -->
+            <button
+                type="submit"
+                class="btn btn-primary register-btn"
+            >
+                <span>Create Account</span>
+                <span class="btn-arrow">→</span>
+            </button>
+
+        </form>
+
+
+        <!-- Login -->
+        <div class="register-footer text-center">
+
+            <p>
+                Already have an account?
+                <a href="{{ url_for('login') }}">
+                    Login here
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<style>
+
+/* =========================================
+   REGISTER PAGE
+========================================= */
+
+.register-page {
+
+    position: relative;
+
+    min-height: 85vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px 20px;
+
+    overflow: hidden;
+}
+
+
+/* =========================================
+   BACKGROUND GLOW
+========================================= */
+
+.register-glow {
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.13;
+
+    pointer-events: none;
+
+    animation: glowMove 7s ease-in-out infinite;
+
+}
+
+.glow-one {
+
+    background: #29e28b;
+
+    top: 5%;
+    left: 5%;
+
+}
+
+.glow-two {
+
+    background: #1f8f4d;
+
+    right: 5%;
+    bottom: 5%;
+
+    animation-delay: 2s;
+
+}
+
+
+@keyframes glowMove {
+
+    0%,
+    100% {
+
+        transform: translate(0, 0) scale(1);
+
+    }
+
+    50% {
+
+        transform: translate(20px, -25px) scale(1.1);
+
+    }
+
+}
+
+
+/* =========================================
+   REGISTER CARD
+========================================= */
+
+.register-card {
+
+    position: relative;
+
+    z-index: 5;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding: 38px;
+
+    border-radius: 24px;
+
+    animation: cardShow 0.8s ease forwards;
+
+}
+
+
+@keyframes cardShow {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(35px) scale(0.97);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.register-header {
+
+    border: none;
+
+    padding-bottom: 8px;
+
+}
+
+
+.register-icon {
+
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 15px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: rgba(41, 226, 139, 0.10);
+
+    border: 1px solid rgba(41, 226, 139, 0.25);
+
+    font-size: 28px;
+
+    box-shadow:
+        0 0 25px rgba(41, 226, 139, 0.12);
+
+    animation: iconFloat 3s ease-in-out infinite;
+
+}
+
+
+@keyframes iconFloat {
+
+    0%,
+    100% {
+
+        transform: translateY(0);
+
+    }
+
+    50% {
+
+        transform: translateY(-7px);
+
+    }
+
+}
+
+
+.register-header h2 {
+
+    margin: 7px 0 8px;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+
+.register-subtitle {
+
+    margin: 0 auto;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    opacity: 0.65;
+
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.register-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 18px;
+
+    margin-top: 22px;
+
+}
+
+
+/* IMPORTANT:
+   FORCE ONE COLUMN
+*/
+
+.register-form .field-group {
+
+    width: 100%;
+
+    display: block;
+
+}
+
+
+/* =========================================
+   FIELD ANIMATION
+========================================= */
+
+.animated-field {
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation: fieldShow 0.6s ease forwards;
+
+}
+
+
+.animated-field:nth-child(1) {
+
+    animation-delay: 0.15s;
+
+}
+
+
+.animated-field:nth-child(2) {
+
+    animation-delay: 0.25s;
+
+}
+
+
+.animated-field:nth-child(3) {
+
+    animation-delay: 0.35s;
+
+}
+
+
+.animated-field:nth-child(4) {
+
+    animation-delay: 0.45s;
+
+}
+
+
+@keyframes fieldShow {
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.field-group label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.field-group input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 14px 15px;
+
+    border-radius: 12px;
+
+    transition:
+
+        border-color 0.25s ease,
+
+        box-shadow 0.25s ease,
+
+        transform 0.25s ease;
+
+}
+
+
+.field-group input:focus {
+
+    outline: none;
+
+    border-color: #29e28b;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+
+        0 0 0 3px rgba(41, 226, 139, 0.10),
+
+        0 0 20px rgba(41, 226, 139, 0.10);
+
+}
+
+
+/* =========================================
+   PASSWORD
+========================================= */
+
+.password-wrapper {
+
+    position: relative;
+
+}
+
+
+.password-wrapper input {
+
+    padding-right: 50px;
+
+}
+
+
+.password-toggle {
+
+    position: absolute;
+
+    right: 12px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: transparent;
+
+    border: none;
+
+    cursor: pointer;
+
+    opacity: 0.6;
+
+    transition: 0.2s;
+
+}
+
+
+.password-toggle:hover {
+
+    opacity: 1;
+
+    transform: translateY(-50%) scale(1.1);
+
+}
+
+
+/* =========================================
+   PASSWORD STRENGTH
+========================================= */
+
+.password-strength {
+
+    margin-top: 7px;
+
+}
+
+
+.strength-bar {
+
+    width: 100%;
+
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+
+    overflow: hidden;
+
+}
+
+
+.strength-bar span {
+
+    display: block;
+
+    height: 100%;
+
+    width: 0%;
+
+    border-radius: 10px;
+
+    background: #29e28b;
+
+    transition: width 0.3s ease;
+
+}
+
+
+.password-strength small {
+
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 11px;
+
+    opacity: 0.55;
+
+}
+
+
+/* =========================================
+   PASSWORD MATCH
+========================================= */
+
+.match-text {
+
+    display: block;
+
+    margin-top: 6px;
+
+    font-size: 11px;
+
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.register-btn {
+
+    width: 100%;
+
+    min-height: 48px;
+
+    margin-top: 5px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition:
+
+        transform 0.25s ease,
+
+        box-shadow 0.25s ease;
+
+}
+
+
+.register-btn:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+
+        0 12px 30px rgba(41, 226, 139, 0.20);
+
+}
+
+
+.register-btn:active {
+
+    transform: translateY(0);
+
+}
+
+
+.btn-arrow {
+
+    font-size: 20px;
+
+    transition: transform 0.25s ease;
+
+}
+
+
+.register-btn:hover .btn-arrow {
+
+    transform: translateX(5px);
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.register-footer {
+
+    margin-top: 24px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.07);
+
+}
+
+
+.register-footer p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    opacity: 0.7;
+
+}
+
+
+.register-footer a {
+
+    color: #29e28b;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+
+}
+
+
+.register-footer a:hover {
+
+    color: #5ff0aa;
+
+    text-shadow:
+
+        0 0 12px rgba(41,226,139,0.35);
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .register-page {
+
+        padding: 30px 15px;
+
+    }
+
+    .register-card {
+
+        padding: 28px 20px;
+
+    }
+
+    .register-header h2 {
+
+        font-size: 25px;
+
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .register-card,
+    .animated-field,
+    .register-icon,
+    .register-glow {
+
+        animation: none;
+
+        opacity: 1;
+
+        transform: none;
+
+    }
+
+}
+
+</style>
+
+
+<script>
+
+/* =========================================
+   SHOW / HIDE PASSWORD
+========================================= */
+
+function togglePassword(inputId, button) {
+
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+
+        input.type = "text";
+
+        button.textContent = "🙈";
+
+    } else {
+
+        input.type = "password";
+
+        button.textContent = "👁";
+
+    }
+
+}
+
+
+/* =========================================
+   PASSWORD STRENGTH
+========================================= */
+
+const passwordInput =
+    document.getElementById("password");
+
+const strengthBar =
+    document.getElementById("strengthBar");
+
+const strengthText =
+    document.getElementById("strengthText");
+
+
+if (passwordInput) {
+
+    passwordInput.addEventListener("input", function () {
+
+        const password = this.value;
+
+        let strength = 0;
+
+        if (password.length >= 8)
+            strength++;
+
+        if (/[A-Z]/.test(password))
+            strength++;
+
+        if (/[0-9]/.test(password))
+            strength++;
+
+        if (/[^A-Za-z0-9]/.test(password))
+            strength++;
+
+
+        if (password.length === 0) {
+
+            strengthBar.style.width = "0%";
+
+            strengthText.textContent =
+                "Use 8+ characters for a strong password";
+
+        }
+
+        else if (strength === 1) {
+
+            strengthBar.style.width = "25%";
+
+            strengthText.textContent =
+                "Weak password";
+
+        }
+
+        else if (strength === 2) {
+
+            strengthBar.style.width = "50%";
+
+            strengthText.textContent =
+                "Medium password";
+
+        }
+
+        else if (strength === 3) {
+
+            strengthBar.style.width = "75%";
+
+            strengthText.textContent =
+                "Good password";
+
+        }
+
+        else {
+
+            strengthBar.style.width = "100%";
+
+            strengthText.textContent =
+                "Strong password";
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   CONFIRM PASSWORD
+========================================= */
+
+const confirmPassword =
+    document.getElementById("confirm_password");
+
+const matchText =
+    document.getElementById("matchText");
+
+
+if (confirmPassword) {
+
+    confirmPassword.addEventListener("input", function () {
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirm =
+            this.value;
+
+
+        if (confirm.length === 0) {
+
+            matchText.textContent = "";
+
+        }
+
+        else if (password === confirm) {
+
+            matchText.textContent =
+                "✓ Passwords match";
+
+            matchText.style.color =
+                "#29e28b";
+
+        }
+
+        else {
+
+            matchText.textContent =
+                "✕ Passwords do not match";
+
+            matchText.style.color =
+                "#ff6b6b";
+
+        }
+
+    });
+
+}
+
+</script>
+
+{% endblock %}

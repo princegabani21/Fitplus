@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Users{% endblock %}
+
+{% block content %}
+<div class="admin-records-page admin-users-page">
+<section class="page-header">
+    <div>
+        <p class="eyebrow">ADMIN</p>
+        <h1>All Users</h1>
+    </div>
+</section>
+
+<section class="card table-card admin-records-card">
+    <div class="admin-records-table-wrap">
+    <table class="data-table admin-records-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.role }}</td>
+                <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else 'N/A' }}</td>
+                <td class="admin-record-actions">
+                    <div class="admin-user-actions">
+                        <a href="{{ url_for('admin_user_details', user_id=user._id) }}" class="btn btn-secondary small">View</a>
+                        <form method="POST" action="{{ url_for('admin_delete_user', user_id=user._id) }}" class="inline-form" onsubmit="return confirm('Delete this user?');">
+                            <button type="submit" class="btn btn-danger small">Delete</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+</div>
+{% endblock %}

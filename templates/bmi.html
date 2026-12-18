@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | BMI Calculator{% endblock %}
+
+{% block content %}
+<div class="card form-card wide-card">
+    <div class="card-header">
+        <p class="eyebrow">HEALTH INSIGHT</p>
+        <h2>BMI Calculator</h2>
+    </div>
+
+    <form method="POST" class="form-grid">
+        <div class="field-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" step="0.1" id="weight" name="weight" value="{{ profile.weight if profile else '' }}" required>
+        </div>
+        <div class="field-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" step="0.1" id="height" name="height" value="{{ profile.height if profile else '' }}" required>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Calculate BMI</button>
+    </form>
+
+    {% if bmi_value %}
+    <div class="result-box">
+        <h3>BMI Result</h3>
+        <p class="result-score">{{ bmi_value }}</p>
+        <p>{{ bmi_label }}</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

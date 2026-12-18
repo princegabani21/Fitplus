@@ -1,0 +1,205 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Diet Plan{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div>
+        <p class="eyebrow">NUTRITION</p>
+        <h1>Personalized Diet Plan</h1>
+        <p class="page-subtitle">Choose a goal and keep a running total of today's meals.</p>
+    </div>
+</section>
+
+<section class="diet-goal-bar card">
+    <div>
+        <p class="eyebrow">YOUR CURRENT GOAL</p>
+        <h2>{{ plan.goal }}</h2>
+    </div>
+    <form method="POST" class="diet-goal-form">
+        <input type="hidden" name="action" value="update_goal">
+        <label for="diet-goal">Change goal</label>
+        <select id="diet-goal" name="goal">
+            {% for option in goal_options %}
+                <option value="{{ option }}" {% if option == plan.goal %}selected{% endif %}>{{ option }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-primary">Update plan</button>
+    </form>
+</section>
+
+<div class="diet-layout diet-overview">
+
+    <!-- DIET PLAN -->
+    <div class="card panel">
+        <p class="eyebrow">A SAMPLE DAY</p>
+        <h2>{{ plan.goal }} meal ideas</h2>
+
+        <ul class="diet-list">
+
+            <li>
+                <strong>Breakfast:</strong>
+                <span>{{ plan.breakfast }}</span>
+            </li>
+
+            <li>
+                <strong>Morning Snack:</strong>
+                <span>{{ plan.morning_snack }}</span>
+            </li>
+
+            <li>
+                <strong>Lunch:</strong>
+                <span>{{ plan.lunch }}</span>
+            </li>
+
+            <li>
+                <strong>Evening Snack:</strong>
+                <span>{{ plan.evening_snack }}</span>
+            </li>
+
+            <li>
+                <strong>Dinner:</strong>
+                <span>{{ plan.dinner }}</span>
+            </li>
+
+            <li>
+                <strong>Water Recommendation:</strong>
+                <span>{{ plan.water_recommendation }}</span>
+            </li>
+
+            <li>
+                <strong>Fitness Tips:</strong>
+                <span>{{ plan.fitness_tips }}</span>
+            </li>
+
+        </ul>
+    </div>
+
+
+    <!-- PROFILE SUMMARY -->
+    <div class="card panel">
+
+        <p class="eyebrow">DAILY GUIDE</p>
+        <h2>Profile & target</h2>
+
+        <div class="diet-calorie-target">
+            <strong>{{ plan.calorie_target }}</strong>
+            <span>estimated calories / day</span>
+        </div>
+
+        <ul class="summary-list">
+
+            <li>
+                <span>Weight:</span>
+                <strong>{{ plan.weight }} kg</strong>
+            </li>
+
+            <li>
+                <span>Height:</span>
+                <strong>{{ plan.height }} cm</strong>
+            </li>
+
+            <li>
+                <span>Activity:</span>
+                <strong>{{ plan.activity_level }}</strong>
+            </li>
+
+            <li>
+                <span>Goal:</span>
+                <strong>{{ plan.goal }}</strong>
+            </li>
+
+        </ul>
+
+        <p class="diet-disclaimer">This is a general estimate based on your profile, not medical advice.</p>
+
+    </div>
+
+</div>
+
+<section class="diet-tracker">
+    <div class="diet-tracker-heading">
+        <div>
+            <p class="eyebrow">TODAY'S FOOD LOG</p>
+            <h2>What have you eaten?</h2>
+        </div>
+        <span>{{ food_logs|length }} entries</span>
+    </div>
+
+    <div class="nutrition-totals">
+        <div class="nutrition-total nutrition-total-calories">
+            <span>Calories</span>
+            <strong>{{ nutrition_totals.calories|round(0)|int }} <small>kcal</small></strong>
+            <progress class="calorie-progress" max="100" value="{{ calorie_progress }}" aria-label="Calories toward daily target"></progress>
+            <small>{{ calories_remaining|round(0)|int }} kcal to estimated target</small>
+        </div>
+        <div class="nutrition-total"><span>Protein</span><strong>{{ nutrition_totals.protein|round(1) }} <small>g</small></strong></div>
+        <div class="nutrition-total"><span>Carbs</span><strong>{{ nutrition_totals.carbohydrates|round(1) }} <small>g</small></strong></div>
+        <div class="nutrition-total"><span>Fat</span><strong>{{ nutrition_totals.fat|round(1) }} <small>g</small></strong></div>
+    </div>
+
+    <form method="POST" class="food-log-form card">
+        <input type="hidden" name="action" value="add_food">
+        <div class="food-form-heading">
+            <h3>Add food</h3>
+            <p>Enter values from the food label per serving. Totals update automatically.</p>
+        </div>
+
+        <div class="food-form-grid">
+            <div class="field-group">
+                <label for="food-name">Food</label>
+                <input id="food-name" name="name" type="text" maxlength="80" placeholder="e.g. Greek yogurt" required>
+            </div>
+            <div class="field-group">
+                <label for="food-meal">Meal</label>
+                <select id="food-meal" name="meal" required>
+                    {% for meal in meals %}<option value="{{ meal }}">{{ meal }}</option>{% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label for="food-servings">Servings</label>
+                <input id="food-servings" name="servings" type="number" min="0.1" max="20" step="0.1" value="1" required>
+            </div>
+            <div class="field-group">
+                <label for="food-calories">Calories / serving</label>
+                <input id="food-calories" name="calories" type="number" min="0" max="5000" step="1" placeholder="150" required>
+            </div>
+            <div class="field-group">
+                <label for="food-protein">Protein (g)</label>
+                <input id="food-protein" name="protein" type="number" min="0" max="5000" step="0.1" placeholder="10" value="0" required>
+            </div>
+            <div class="field-group">
+                <label for="food-carbohydrates">Carbs (g)</label>
+                <input id="food-carbohydrates" name="carbohydrates" type="number" min="0" max="5000" step="0.1" placeholder="20" value="0" required>
+            </div>
+            <div class="field-group">
+                <label for="food-fat">Fat (g)</label>
+                <input id="food-fat" name="fat" type="number" min="0" max="5000" step="0.1" placeholder="5" value="0" required>
+            </div>
+            <button type="submit" class="btn btn-primary food-add-button">Add to today's log</button>
+        </div>
+    </form>
+
+    <div class="food-log-list">
+        {% for food in food_logs %}
+            <article class="food-log-row card">
+                <div>
+                    <span class="food-log-meal">{{ food.meal }}</span>
+                    <h3>{{ food.name }}</h3>
+                    <small>{{ food.servings }} serving{% if food.servings != 1 %}s{% endif %} · {{ food.protein|round(1) }}g protein · {{ food.carbohydrates|round(1) }}g carbs · {{ food.fat|round(1) }}g fat</small>
+                </div>
+                <strong class="food-log-calories">{{ food.calories|round(0)|int }} kcal</strong>
+                <form method="POST">
+                    <input type="hidden" name="action" value="remove_food">
+                    <input type="hidden" name="food_id" value="{{ food._id }}">
+                    <button class="food-remove-button" type="submit" aria-label="Remove {{ food.name }}">Remove</button>
+                </form>
+            </article>
+        {% else %}
+            <div class="food-log-empty">No food added today yet.</div>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

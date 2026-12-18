@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Workouts{% endblock %}
+
+{% block content %}
+<div class="admin-records-page admin-workouts-page">
+<section class="page-header">
+    <div>
+        <p class="eyebrow">ADMIN</p>
+        <h1>Workout Records</h1>
+    </div>
+</section>
+
+<section class="card table-card admin-records-card">
+    <div class="admin-records-table-wrap">
+    <table class="data-table admin-records-table">
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Duration</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for workout in workouts %}
+            <tr>
+                <td>{{ workout.user_id }}</td>
+                <td>{{ workout.date }}</td>
+                <td>{{ workout.exercise }}</td>
+                <td>{{ workout.duration }} min</td>
+                <td class="admin-record-actions">View</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="empty-state">No workout records found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</section>
+</div>
+{% endblock %}

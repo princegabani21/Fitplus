@@ -1,0 +1,777 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPulse | Workout Calendar{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .calendar-wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .calendar-card {
+        padding: 28px;
+        overflow: hidden;
+    }
+
+    /* =====================================================
+       HEADER
+       ===================================================== */
+
+    .calendar-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+    }
+
+    .calendar-title h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .calendar-title p {
+        margin: 7px 0 0;
+        opacity: 0.65;
+        font-size: 14px;
+    }
+
+    .calendar-badge {
+        padding: 11px 17px;
+        border-radius: 13px;
+        background: rgba(41, 226, 139, 0.12);
+        color: #29e28b;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* =====================================================
+       MONTH NAVIGATION
+       ===================================================== */
+
+    .calendar-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 25px;
+        padding: 14px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.025);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .calendar-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-width: 120px;
+        padding: 10px 16px;
+        border-radius: 11px;
+        text-decoration: none;
+        color: inherit;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        font-weight: 700;
+        transition: all 0.25s ease;
+    }
+
+    .calendar-nav-btn:hover {
+        transform: translateY(-2px);
+        border-color: #29e28b;
+        background: rgba(41, 226, 139, 0.10);
+        color: #29e28b;
+    }
+
+    .calendar-nav-btn.disabled {
+        opacity: 0.35;
+        pointer-events: none;
+        cursor: not-allowed;
+    }
+
+    .calendar-current-month {
+        text-align: center;
+        font-weight: 800;
+        font-size: 19px;
+    }
+
+    .calendar-current-month small {
+        display: block;
+        margin-top: 3px;
+        font-size: 11px;
+        font-weight: 500;
+        opacity: 0.55;
+    }
+
+    /* =====================================================
+       CALENDAR GRID
+       ===================================================== */
+
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .day-label {
+        text-align: center;
+        font-size: 13px;
+        font-weight: 800;
+        padding: 10px 5px;
+        opacity: 0.7;
+    }
+
+    /* =====================================================
+       EMPTY DAY
+       ===================================================== */
+
+    .empty-day {
+        min-height: 95px;
+        border-radius: 16px;
+        background: transparent;
+    }
+
+    /* =====================================================
+       DAY BOX
+       ===================================================== */
+
+    .day-box {
+        min-height: 95px;
+        padding: 12px;
+        position: relative;
+        border-radius: 16px;
+
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.025);
+
+        cursor: default;
+
+        transition:
+            transform 0.25s ease,
+            border-color 0.25s ease,
+            box-shadow 0.25s ease,
+            background 0.25s ease;
+    }
+
+    .day-box:hover {
+        transform: translateY(-4px);
+        border-color: #29e28b;
+        background: rgba(41, 226, 139, 0.08);
+        box-shadow: 0 10px 30px rgba(41, 226, 139, 0.15);
+        z-index: 2;
+    }
+
+    .day-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 34px;
+        height: 34px;
+
+        border-radius: 10px;
+
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    /* =====================================================
+       WORKOUT COMPLETED
+       ===================================================== */
+
+    .day-box.worked {
+        background: rgba(41, 226, 139, 0.14);
+        border-color: rgba(41, 226, 139, 0.55);
+    }
+
+    .day-box.worked .day-number {
+        background: rgba(41, 226, 139, 0.20);
+        color: #29e28b;
+    }
+
+    .workout-label {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+
+        color: #29e28b;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .day-box.worked:hover {
+        background: rgba(41, 226, 139, 0.22);
+        box-shadow: 0 12px 35px rgba(41, 226, 139, 0.25);
+    }
+
+    /* =====================================================
+       TODAY
+       ===================================================== */
+
+    .day-box.today {
+        border: 2px solid #29e28b;
+        box-shadow:
+            0 0 0 3px rgba(41, 226, 139, 0.08),
+            0 8px 25px rgba(41, 226, 139, 0.10);
+    }
+
+    .day-box.today .day-number {
+        color: #29e28b;
+    }
+
+    .today-label {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+
+        padding: 4px 7px;
+        border-radius: 7px;
+
+        background: #29e28b;
+        color: #07120d;
+
+        font-size: 9px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+    }
+
+    /* =====================================================
+       HOLIDAY
+       ===================================================== */
+
+    .holiday-label {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+
+        max-width: calc(100% - 24px);
+
+        color: #ffcc66;
+        font-size: 10px;
+        font-weight: 700;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .day-box.holiday {
+        border-color: rgba(255, 204, 102, 0.35);
+    }
+
+    /* =====================================================
+       LEGEND
+       ===================================================== */
+
+    .calendar-legend {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-top: 25px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.07);
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        opacity: 0.85;
+    }
+
+    .legend-box {
+        width: 16px;
+        height: 16px;
+        border-radius: 5px;
+        flex-shrink: 0;
+    }
+
+    .legend-workout {
+        background: rgba(41, 226, 139, 0.7);
+        border: 1px solid #29e28b;
+    }
+
+    .legend-today {
+        background: transparent;
+        border: 2px solid #29e28b;
+    }
+
+    .legend-holiday {
+        background: rgba(255, 204, 102, 0.2);
+        border: 1px solid rgba(255, 204, 102, 0.5);
+    }
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 800px) {
+
+        .calendar-card {
+            padding: 18px;
+        }
+
+        .calendar-grid {
+            gap: 7px;
+        }
+
+        .day-box,
+        .empty-day {
+            min-height: 75px;
+        }
+
+        .calendar-title h2 {
+            font-size: 24px;
+        }
+
+        .calendar-nav-btn {
+            min-width: auto;
+            padding: 9px 12px;
+        }
+    }
+
+    @media (max-width: 600px) {
+
+        .calendar-wrapper {
+            width: 100%;
+        }
+
+        .calendar-card {
+            padding: 12px;
+        }
+
+        .calendar-top {
+            margin-bottom: 18px;
+        }
+
+        .calendar-title h2 {
+            font-size: 22px;
+        }
+
+        .calendar-badge {
+            font-size: 12px;
+            padding: 9px 12px;
+        }
+
+        .calendar-navigation {
+            padding: 10px;
+        }
+
+        .calendar-nav-btn {
+            font-size: 12px;
+            padding: 8px 10px;
+        }
+
+        .calendar-current-month {
+            font-size: 15px;
+        }
+
+        .calendar-grid {
+            gap: 5px;
+        }
+
+        .day-label {
+            font-size: 11px;
+            padding: 7px 2px;
+        }
+
+        .day-box,
+        .empty-day {
+            min-height: 60px;
+            border-radius: 10px;
+        }
+
+        .day-box {
+            padding: 7px;
+        }
+
+        .day-number {
+            width: 27px;
+            height: 27px;
+            font-size: 13px;
+            border-radius: 8px;
+        }
+
+        .today-label {
+            display: none;
+        }
+
+        .workout-label {
+            left: 7px;
+            bottom: 6px;
+            font-size: 9px;
+        }
+
+        .holiday-label {
+            left: 7px;
+            bottom: 6px;
+            font-size: 8px;
+        }
+
+        .calendar-legend {
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .legend-item {
+            font-size: 11px;
+        }
+    }
+
+</style>
+
+
+<!-- =========================================================
+     PAGE HEADER
+     ========================================================= -->
+
+<section class="page-header dashboard-glow">
+
+    <div>
+
+        <p class="eyebrow">
+            SCHEDULE
+        </p>
+
+        <h1>
+            Workout Calendar
+        </h1>
+
+        <p class="page-subtitle">
+            Track your workout activity day by day.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     CALENDAR
+     ========================================================= -->
+
+<div class="calendar-wrapper">
+
+    <div class="card calendar-card">
+
+
+        <!-- =================================================
+             CALENDAR HEADER
+             ================================================= -->
+
+        <div class="calendar-top">
+
+            <div class="calendar-title">
+
+                <!-- IMPORTANT:
+                     Do NOT use now.strftime()
+                     -->
+
+                <h2>
+                    {{ calendar_month_name }}
+                </h2>
+
+                <p>
+                    Your monthly workout activity
+                </p>
+
+            </div>
+
+
+            <div class="calendar-badge">
+                🏋️ Workout Calendar
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             MONTH NAVIGATION
+             ================================================= -->
+
+        <div class="calendar-navigation">
+
+
+            <!-- PREVIOUS MONTH -->
+
+            {% if can_previous %}
+
+                <a
+                    class="calendar-nav-btn"
+                    href="{{ url_for(
+                        'workout_calendar',
+                        year=previous_year,
+                        month=previous_month
+                    ) }}"
+                >
+
+                    ← Previous
+
+                </a>
+
+            {% else %}
+
+                <span class="calendar-nav-btn disabled">
+                    ← Previous
+                </span>
+
+            {% endif %}
+
+
+            <!-- CURRENT MONTH -->
+
+            <div class="calendar-current-month">
+
+                {{ calendar_month_name }}
+
+                {% if is_current_month %}
+
+                    <small>
+                        Current Month
+                    </small>
+
+                {% else %}
+
+                    <small>
+                        Workout Activity
+                    </small>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- NEXT MONTH -->
+
+            {% if can_next %}
+
+                <a
+                    class="calendar-nav-btn"
+                    href="{{ url_for(
+                        'workout_calendar',
+                        year=next_year,
+                        month=next_month
+                    ) }}"
+                >
+
+                    Next →
+
+                </a>
+
+            {% else %}
+
+                <span class="calendar-nav-btn disabled">
+                    Next →
+                </span>
+
+            {% endif %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             CALENDAR GRID
+             ================================================= -->
+
+        <div class="calendar-grid">
+
+
+            <!-- WEEK DAYS -->
+
+            {% for day_name in [
+                'Mon',
+                'Tue',
+                'Wed',
+                'Thu',
+                'Fri',
+                'Sat',
+                'Sun'
+            ] %}
+
+                <div class="day-label">
+
+                    {{ day_name }}
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- =================================================
+                 EMPTY CELLS BEFORE MONTH
+                 ================================================= -->
+
+            {% for i in range(first_weekday) %}
+
+                <div class="empty-day"></div>
+
+            {% endfor %}
+
+
+            <!-- =================================================
+                 ACTUAL DAYS
+                 ================================================= -->
+
+            {% for day in range(1, days_in_month + 1) %}
+
+
+                <div
+                    class="
+                        day-box
+
+                        {% if day in active_days %}
+                            worked
+                        {% endif %}
+
+                        {% if day == today_day %}
+                            today
+                        {% endif %}
+
+                        {% if day in holidays %}
+                            holiday
+                        {% endif %}
+                    "
+                >
+
+
+                    <!-- DAY NUMBER -->
+
+                    <span class="day-number">
+
+                        {{ day }}
+
+                    </span>
+
+
+                    <!-- TODAY -->
+
+                    {% if day == today_day %}
+
+                        <span class="today-label">
+
+                            TODAY
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- WORKOUT -->
+
+                    {% if day in active_days %}
+
+                        <span class="workout-label">
+
+                            ✓ Workout
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <!-- HOLIDAY -->
+
+                    {% if day in holidays %}
+
+                        <span
+                            class="holiday-label"
+                            title="{{ holidays[day] }}"
+                        >
+
+                            🎉 {{ holidays[day] }}
+
+                        </span>
+
+                    {% endif %}
+
+
+                </div>
+
+
+            {% endfor %}
+
+
+            <!-- =================================================
+                 EMPTY CELLS AFTER MONTH
+                 ================================================= -->
+
+            {% for i in range(remaining_days) %}
+
+                <div class="empty-day"></div>
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <!-- =================================================
+             LEGEND
+             ================================================= -->
+
+        <div class="calendar-legend">
+
+
+            <!-- WORKOUT -->
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box legend-workout"
+                ></span>
+
+                <span>
+                    Workout Completed
+                </span>
+
+            </div>
+
+
+            <!-- TODAY -->
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box legend-today"
+                ></span>
+
+                <span>
+                    Today
+                </span>
+
+            </div>
+
+
+            <!-- HOLIDAY -->
+
+            <div class="legend-item">
+
+                <span
+                    class="legend-box legend-holiday"
+                ></span>
+
+                <span>
+                    Holiday
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+</div>
+
+{% endblock %}

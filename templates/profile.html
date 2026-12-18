@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Fitness Profile{% endblock %}
+
+{% block content %}
+
+<div class="card form-card wide-card">
+
+    <div class="card-header">
+        <p class="eyebrow">FITNESS PROFILE</p>
+        <h2>Update Your Profile</h2>
+    </div>
+
+    <form method="POST" class="form-grid">
+
+        <div class="field-group">
+            <label for="height">Height (cm)</label>
+            <input type="number" step="0.1" id="height" name="height"
+                   value="{{ profile.height if profile else '' }}" required>
+        </div>
+
+        <div class="field-group">
+            <label for="weight">Weight (kg)</label>
+            <input type="number" step="0.1" id="weight" name="weight"
+                   value="{{ profile.weight if profile else '' }}" required>
+        </div>
+
+        <div class="field-group">
+            <label for="goal">Fitness Goal</label>
+            <select id="goal" name="goal">
+                <option value="Weight Gain" {% if profile and profile.goal == 'Weight Gain' %}selected{% endif %}>Weight Gain</option>
+                <option value="Weight Loss" {% if profile and profile.goal == 'Weight Loss' %}selected{% endif %}>Weight Loss</option>
+                <option value="Maintain Weight" {% if profile and profile.goal == 'Maintain Weight' %}selected{% endif %}>Maintain Weight</option>
+                <option value="Build Muscle" {% if profile and profile.goal == 'Build Muscle' %}selected{% endif %}>Build Muscle</option>
+                <option value="General Fitness" {% if profile and profile.goal == 'General Fitness' %}selected{% endif %}>General Fitness</option>
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label for="activity_level">Activity Level</label>
+            <select id="activity_level" name="activity_level">
+                <option value="Sedentary" {% if profile and profile.activity_level == 'Sedentary' %}selected{% endif %}>Sedentary</option>
+                <option value="Lightly Active" {% if profile and profile.activity_level == 'Lightly Active' %}selected{% endif %}>Lightly Active</option>
+                <option value="Moderately Active" {% if profile and profile.activity_level == 'Moderately Active' %}selected{% endif %}>Moderately Active</option>
+                <option value="Very Active" {% if profile and profile.activity_level == 'Very Active' %}selected{% endif %}>Very Active</option>
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age"
+                   value="{{ profile.age if profile else '' }}">
+        </div>
+
+        <div class="field-group">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+                <option value="Male" {% if profile and profile.gender == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if profile and profile.gender == 'Female' %}selected{% endif %}>Female</option>
+                <option value="Other" {% if profile and profile.gender == 'Other' %}selected{% endif %}>Other</option>
+                <option value="Not specified" {% if profile and profile.gender == 'Not specified' %}selected{% endif %}>Not specified</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">
+            Save Profile
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

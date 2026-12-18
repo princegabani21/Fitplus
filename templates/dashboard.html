@@ -1,0 +1,826 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <!-- =========================
+         DASHBOARD HEADER
+    ========================== -->
+    <section class="page-header dashboard-glow dashboard-section">
+
+        <div>
+            <p class="eyebrow">YOUR FITNESS, AT A GLANCE</p>
+
+            <h1>Welcome back, <span>{{ user.name }}</span></h1>
+
+            <p class="page-subtitle">
+                Your training, habits and progress, all in one place.
+            </p>
+        </div>
+
+        <div class="dashboard-welcome-actions">
+            <div class="welcome-workout-count">
+                <span>WORKOUTS LOGGED</span>
+                <strong>{{ total_workouts|default(0) }}</strong>
+            </div>
+            <a href="{{ url_for('profile') }}" class="btn btn-primary">
+                <span aria-hidden="true">✎</span> Edit Profile
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FITNESS OVERVIEW
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="section-heading">
+            <p class="eyebrow">YOUR PERFORMANCE</p>
+            <h2>Fitness Overview</h2>
+        </div>
+
+        <div class="stats-grid dashboard-stats">
+
+            <!-- Total Workouts -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🏋️
+                </div>
+
+                <div>
+                    <p>Total Workouts</p>
+
+                    <h2>
+                        {{ total_workouts|default(0) }}
+                    </h2>
+
+                    <small>
+                        Completed workouts
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- Current Streak -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🔥
+                </div>
+
+                <div>
+                    <p>Workout Streak</p>
+
+                    <h2>
+                        {{ workout_streak|default(0) }} Days
+                    </h2>
+
+                    <small>
+                        Current streak
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- Best Streak -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🏆
+                </div>
+
+                <div>
+                    <p>Best Streak</p>
+
+                    <h2>
+                        {{ best_streak|default(0) }} Days
+                    </h2>
+
+                    <small>
+                        Personal best
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- BMI -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    ⚖️
+                </div>
+
+                <div>
+                    <p>BMI</p>
+
+                    <h2>
+                        {{ bmi|default('--') }}
+                    </h2>
+
+                    <small>
+                        Body Mass Index
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SECONDARY STATS
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="stats-grid dashboard-stats">
+
+            <!-- Diet Goal -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🥗
+                </div>
+
+                <div>
+                    <p>Diet Goal</p>
+
+                    <h2>
+                        {{ diet_goal|default('Not Set') }}
+                    </h2>
+
+                    <small>
+                        Nutrition target
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- Water -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    💧
+                </div>
+
+                <div>
+                    <p>Water Intake</p>
+
+                    <h2>
+                        {{ total_water|default(0) }} / 8
+                    </h2>
+
+                    <small>
+                        Glasses today
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- Achievement -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🏅
+                </div>
+
+                <div>
+                    <p>Achievement</p>
+
+                    <h2>
+                        {{ achievement|default('Fitness Beginner') }}
+                    </h2>
+
+                    <small>
+                        Current badge
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- Fitness Goal -->
+            <div class="stat-card card dashboard-card">
+
+                <div class="stat-icon">
+                    🎯
+                </div>
+
+                <div>
+                    <p>Fitness Goal</p>
+
+                    <h2>
+                        {{ goal|default('Not Set') }}
+                    </h2>
+
+                    <small>
+                        Your target
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TODAY'S NUTRITION
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="card dashboard-main-card dashboard-nutrition-card">
+            <div class="card-header dashboard-card-header">
+                <div>
+                    <p class="eyebrow">TODAY'S NUTRITION</p>
+                    <h2>Daily intake</h2>
+                    <p class="muted">{{ diet_goal }} · estimated target {{ calorie_target }} kcal</p>
+                </div>
+                <a href="{{ url_for('diet') }}" class="dashboard-btn">Log food</a>
+            </div>
+
+            <div class="dashboard-nutrition-grid">
+                <div class="dashboard-calorie-summary">
+                    <div class="dashboard-calorie-numbers">
+                        <strong>{{ nutrition_totals.calories|round(0)|int }}</strong>
+                        <span>/ {{ calorie_target }} kcal</span>
+                    </div>
+                    <progress class="dashboard-calorie-progress" max="100" value="{{ calorie_progress }}" aria-label="Calories toward daily target"></progress>
+                    <small>
+                        {% if nutrition_totals.calories > calorie_target %}
+                            {{ (nutrition_totals.calories - calorie_target)|round(0)|int }} kcal over estimated target
+                        {% else %}
+                            {{ calories_remaining|round(0)|int }} kcal remaining to estimated target
+                        {% endif %}
+                    </small>
+                </div>
+
+                <div class="dashboard-macro-stat">
+                    <span>Protein</span>
+                    <strong>{{ nutrition_totals.protein|round(1) }} <small>g</small></strong>
+                </div>
+                <div class="dashboard-macro-stat">
+                    <span>Carbs</span>
+                    <strong>{{ nutrition_totals.carbohydrates|round(1) }} <small>g</small></strong>
+                </div>
+                <div class="dashboard-macro-stat">
+                    <span>Fat</span>
+                    <strong>{{ nutrition_totals.fat|round(1) }} <small>g</small></strong>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         LOGIN ATTENDANCE
+    ========================== -->
+    <section class="dashboard-section">
+        <div class="card dashboard-main-card attendance-card">
+            <div class="card-header dashboard-card-header">
+                <div>
+                    <p class="eyebrow">LOGIN ATTENDANCE</p>
+                    <h2>{{ attendance_month }}</h2>
+                    <p class="muted">{{ attendance_count }} day{% if attendance_count != 1 %}s{% endif %} logged in this month</p>
+                </div>
+                <div class="attendance-legend"><span></span> Login recorded</div>
+            </div>
+
+            <div class="attendance-calendar-grid" role="grid" aria-label="Login attendance for {{ attendance_month }}">
+                {% for weekday in ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
+                    <span class="attendance-weekday" role="columnheader">{{ weekday }}</span>
+                {% endfor %}
+                {% for week in attendance_calendar %}
+                    {% for day in week %}
+                        {% if day.day %}
+                            <span class="attendance-day {{ day.state }}{% if day.is_today %} today{% endif %}" role="gridcell" aria-label="{{ day.date }}: {{ 'login recorded' if day.state == 'attended' else day.state }}">
+                                {{ day.day }}{% if day.state == 'attended' %}<small>✓</small>{% endif %}
+                            </span>
+                        {% else %}
+                            <span class="attendance-day empty" aria-hidden="true"></span>
+                        {% endif %}
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =========================
+         QUICK ACTIONS
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="card dashboard-main-card">
+
+            <div class="card-header dashboard-card-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        QUICK ACTIONS
+                    </p>
+
+                    <h2>
+                        Manage Your Fitness
+                    </h2>
+
+                    <p class="muted">
+                        Quickly access your most important fitness tools.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="quick-actions">
+
+                <!-- Membership QR -->
+                <a
+                    href="{{ url_for('membership') }}"
+                    class="action-btn"
+                >
+
+                    <span>▦</span>
+
+                    <strong>
+                        Membership
+                    </strong>
+
+                    <small>
+                        View your member QR code
+                    </small>
+
+                </a>
+
+                <!-- Add Workout -->
+                <a
+                    href="{{ url_for('workout') }}"
+                    class="action-btn"
+                >
+
+                    <span>🏋️</span>
+
+                    <strong>
+                        Add Workout
+                    </strong>
+
+                    <small>
+                        Record today's workout
+                    </small>
+
+                </a>
+
+
+                <!-- Workout History -->
+                <a
+                    href="{{ url_for('workout_history') }}"
+                    class="action-btn"
+                >
+
+                    <span>📋</span>
+
+                    <strong>
+                        Workout History
+                    </strong>
+
+                    <small>
+                        View completed workouts
+                    </small>
+
+                </a>
+
+
+                <!-- Diet -->
+                <a
+                    href="{{ url_for('diet') }}"
+                    class="action-btn"
+                >
+
+                    <span>🥗</span>
+
+                    <strong>
+                        My Diet Plan
+                    </strong>
+
+                    <small>
+                        View nutrition plan
+                    </small>
+
+                </a>
+
+
+                <!-- BMI -->
+                <a
+                    href="{{ url_for('bmi') }}"
+                    class="action-btn"
+                >
+
+                    <span>⚖️</span>
+
+                    <strong>
+                        BMI Calculator
+                    </strong>
+
+                    <small>
+                        Check your BMI
+                    </small>
+
+                </a>
+
+
+                <!-- Progress -->
+                <a
+                    href="{{ url_for('progress') }}"
+                    class="action-btn"
+                >
+
+                    <span>📈</span>
+
+                    <strong>
+                        Progress Tracker
+                    </strong>
+
+                    <small>
+                        Track your progress
+                    </small>
+
+                </a>
+
+
+                <!-- Water -->
+                <a
+                    href="{{ url_for('water_tracker') }}"
+                    class="action-btn"
+                >
+
+                    <span>💧</span>
+
+                    <strong>
+                        Water Tracker
+                    </strong>
+
+                    <small>
+                        Update water intake
+                    </small>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FITNESS SUMMARY
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="card dashboard-main-card">
+
+            <div class="card-header dashboard-card-header">
+
+                <div>
+
+                    <p class="eyebrow">
+                        YOUR FITNESS
+                    </p>
+
+                    <h2>
+                        Fitness Summary
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <ul class="summary-list">
+
+                <li>
+
+                    <span>
+                        🏋️ Total Workouts
+                    </span>
+
+                    <strong>
+                        {{ total_workouts|default(0) }}
+                    </strong>
+
+                </li>
+
+
+                <li>
+
+                    <span>
+                        🔥 Current Streak
+                    </span>
+
+                    <strong>
+                        {{ workout_streak|default(0) }} Days
+                    </strong>
+
+                </li>
+
+
+                <li>
+
+                    <span>
+                        🏆 Best Streak
+                    </span>
+
+                    <strong>
+                        {{ best_streak|default(0) }} Days
+                    </strong>
+
+                </li>
+
+
+                <li>
+
+                    <span>
+                        ⚖️ BMI
+                    </span>
+
+                    <strong>
+                        {{ bmi|default('--') }}
+                    </strong>
+
+                </li>
+
+
+                <li>
+
+                    <span>
+                        🎯 Goal
+                    </span>
+
+                    <strong>
+                        {{ goal|default('Not Set') }}
+                    </strong>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACHIEVEMENT / WATER / DIET
+    ========================== -->
+    <section class="dashboard-section">
+
+        <div class="dashboard-layout">
+
+            <!-- Achievement -->
+            <div class="card dashboard-main-card">
+
+                <div class="card-header dashboard-card-header">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            ACHIEVEMENT
+                        </p>
+
+                        <h2>
+                            🏆 {{ achievement|default('Fitness Beginner') }}
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="achievement-content">
+
+                    <div class="achievement-icon">
+                        🏆
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Keep Going!
+                        </h3>
+
+                        <p>
+                            Complete more workouts and maintain your
+                            streak to unlock new achievements.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Water -->
+            <div class="card dashboard-main-card">
+
+                <div class="card-header dashboard-card-header">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            DAILY HYDRATION
+                        </p>
+
+                        <h2>
+                            💧 Water Intake
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="water-progress">
+
+                    <div class="water-number">
+
+                        <strong>
+                            {{ total_water|default(0) }}
+                        </strong>
+
+                        <span>
+                            / 8 Glasses
+                        </span>
+
+                    </div>
+
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress-fill"
+                            id="waterProgress"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                {% if total_water|default(0) >= 8 %}
+
+                    <p class="success-message">
+                        🎉 Water Goal Completed!
+                    </p>
+
+                {% else %}
+
+                    <p class="muted">
+                        Keep drinking water to reach your daily goal.
+                    </p>
+
+                {% endif %}
+
+
+                <a
+                    href="{{ url_for('water_tracker') }}"
+                    class="btn btn-primary dashboard-btn"
+                >
+                    💧 Update Water
+                </a>
+
+            </div>
+
+
+            <!-- Diet -->
+            <div class="card dashboard-main-card">
+
+                <div class="card-header dashboard-card-header">
+
+                    <div>
+
+                        <p class="eyebrow">
+                            NUTRITION
+                        </p>
+
+                        <h2>
+                            🥗 Diet Goal
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="diet-content">
+
+                    <div class="diet-icon">
+                        🥗
+                    </div>
+
+                    <h3>
+                        {{ diet_goal|default('Not Set') }}
+                    </h3>
+
+                    <p class="muted">
+                        Follow your personalized diet plan according
+                        to your fitness goal.
+                    </p>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('diet') }}"
+                    class="btn btn-primary dashboard-btn"
+                >
+                    View Diet Plan
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         LOGOUT
+    ========================== -->
+    <section class="dashboard-section dashboard-footer-actions">
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="btn btn-danger"
+        >
+            🚪 Logout
+        </a>
+
+    </section>
+
+</div>
+
+
+<!-- =========================
+     DASHBOARD SCRIPT
+========================== -->
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const waterElement =
+            document.getElementById("waterProgress");
+
+        const water =
+            Number("{{ total_water|default(0) }}");
+
+        let percentage =
+            (water / 8) * 100;
+
+        percentage =
+            Math.max(
+                0,
+                Math.min(
+                    100,
+                    percentage
+                )
+            );
+
+        if (waterElement) {
+
+            setTimeout(
+                function () {
+
+                    waterElement.style.width =
+                        percentage + "%";
+
+                },
+                700
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}

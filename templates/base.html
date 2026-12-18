@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/fitpluse-mark.svg') }}">
+
+    <title>{% block title %}FitPluse{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='20261030-5') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Background Glow -->
+    <div class="bg-glow glow-one"></div>
+    <div class="bg-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <a href="{{ url_for('index') }}" class="brand">
+            <span class="brand-icon">⚡</span>
+            <span>Fit<span>Pluse</span></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="nav-links">
+
+            <a href="{{ url_for('index') }}">Home</a>
+
+            {% if current_user %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('membership') }}">Membership</a>
+                <a href="{{ url_for('workout') }}">Workout · Premium</a>
+                <a href="{{ url_for('diet') }}">Diet · Premium</a>
+                <a href="{{ url_for('progress') }}">Progress · Premium</a>
+
+                {% if current_user.role == 'admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}">Admin</a>
+                {% endif %}
+
+                <a href="{{ url_for('logout') }}" class="nav-logout">Logout</a>
+
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-register">Get Started</a>
+            {% endif %}
+
+        </nav>
+
+    </header>
+
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="flash-message {{ category }}">
+                        <span>
+                            {% if category == 'success' %}
+                                ✓
+                            {% elif category == 'danger' %}
+                                !
+                            {% else %}
+                                •
+                            {% endif %}
+                        </span>
+
+                        {{ message }}
+
+                        <button onclick="this.parentElement.remove()">×</button>
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+    </div>
+
+
+    <!-- Main Content -->
+    <main class="page-wrapper">
+        {% block content %}{% endblock %}
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            <span class="brand-icon">⚡</span>
+            <strong>Fit<span>Pluse</span></strong>
+        </div>
+
+        <p>
+            Smart fitness tracking for a stronger you.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <small>
+            © 2026 FitPluse. Built with Flask & MongoDB.
+        </small>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+</html>

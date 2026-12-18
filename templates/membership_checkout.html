@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | Secure Checkout{% endblock %}
+
+{% block content %}
+<section class="membership-page checkout-page">
+    <header class="membership-heading">
+        <p class="eyebrow">{% if payment_mode == 'demo' %}DEMO CHECKOUT{% else %}SECURE CHECKOUT{% endif %}</p>
+        <h1>Complete your {{ plan.name|lower }} membership</h1>
+        <p class="page-subtitle">
+            {% if payment_mode == 'demo' %}
+                Demo only: the button below simulates a successful payment. No real money will be charged.
+            {% else %}
+                Your member QR will unlock after Razorpay confirms the payment.
+            {% endif %}
+        </p>
+    </header>
+
+    <div class="checkout-summary card">
+        <div>
+            <p class="eyebrow">SELECTED PLAN</p>
+            <h2>{{ plan.name }} membership</h2>
+            <p>{{ plan.features|join(' · ') }}</p>
+        </div>
+        <strong>₹{{ '{:,}'.format(amount_rupees) }}</strong>
+    </div>
+
+    <div class="checkout-actions">
+        {% if payment_mode == 'demo' %}
+            <button id="pay-membership" class="btn btn-primary" type="button">Complete demo payment · ₹{{ '{:,}'.format(amount_rupees) }}</button>
+        {% else %}
+            <button id="pay-membership" class="btn btn-primary" type="button">Pay ₹{{ '{:,}'.format(amount_rupees) }} with Razorpay</button>
+        {% endif %}
+        <a class="membership-back" href="{{ url_for('membership') }}">Back to plans</a>
+    </div>
+    <p id="payment-status" class="payment-status" role="status" aria-live="polite"></p>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if payment_mode == 'razorpay' %}
+<script
+    src="https://checkout.razorpay.com/v1/checkout.js"
+    onerror="document.getElementById('payment-status').textContent='Secure checkout could not load. Check your internet connection and try again.';"
+></script>
+<script>
+    const payButton = document.getElementById("pay-membership");
+    const paymentStatus = document.getElementById("payment-status");
+
+    payButton.addEventListener("click", function () {
+        payButton.disabled = true;
+        paymentStatus.textContent = "Opening secure payment...";
+
+        try {
+            if (typeof window.Razorpay !== "function") {
+                throw new Error("Secure checkout could not load. Check your internet connection and try again.");
+            }
+
+            const checkout = new window.Razorpay({
+                key: {{ razorpay_key_id|tojson }},
+                amount: {{ order.amount }},
+                currency: "INR",
+                name: "FitPluse",
+                description: {{ (plan.name ~ ' membership')|tojson }},
+                order_id: {{ order.razorpay_order_id|tojson }},
+                prefill: {
+                    name: {{ user.name|tojson }},
+                    email: {{ user.email|default('')|tojson }}
+                },
+                handler: async function (response) {
+                    paymentStatus.textContent = "Verifying payment...";
+                    try {
+                        const result = await fetch({{ url_for('membership_verify_payment')|tojson }}, {
+                            method: "POST",
+                            headers: {"Content-Type": "application/json"},
+                            body: JSON.stringify(response)
+                        });
+                        const data = await result.json();
+                        if (!result.ok) throw new Error(data.error || "Payment verification failed.");
+                        window.location.href = data.redirect_url;
+                    } catch (error) {
+                        paymentStatus.textContent = error.message || "Payment verification failed. Please try again.";
+                        payButton.disabled = false;
+                    }
+                },
+                modal: {
+                    ondismiss: function () {
+                        paymentStatus.textContent = "Payment was not completed. Your QR is still locked.";
+                        payButton.disabled = false;
+                    }
+                }
+            });
+
+            checkout.on("payment.failed", function () {
+                paymentStatus.textContent = "Payment failed. Please try again.";
+                payButton.disabled = false;
+            });
+            checkout.open();
+        } catch (error) {
+            paymentStatus.textContent = error.message || "Secure checkout could not open. Please try again.";
+            payButton.disabled = false;
+        }
+    });
+
+</script>
+{% else %}
+<script>
+    const payButton = document.getElementById("pay-membership");
+    const paymentStatus = document.getElementById("payment-status");
+
+    payButton.addEventListener("click", async function () {
+        payButton.disabled = true;
+        paymentStatus.textContent = "Completing demo payment...";
+        try {
+            const result = await fetch(
+                {{ url_for('membership_complete_demo_payment', order_id=order.razorpay_order_id)|tojson }},
+                {method: "POST"}
+            );
+            const data = await result.json();
+            if (!result.ok) throw new Error(data.error || "Demo payment could not be completed.");
+            window.location.href = data.redirect_url;
+        } catch (error) {
+            paymentStatus.textContent = error.message;
+            payButton.disabled = false;
+        }
+    });
+</script>
+{% endif %}
+{% endblock %}

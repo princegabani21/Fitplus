@@ -1,0 +1,9 @@
+Flask==3.1.0
+pymongo==4.10.1
+python-dotenv==1.0.1
+reportlab==4.2.5
+qrcode[pil]==8.0
+razorpay==1.4.2
+setuptools<81
+waitress==3.0.2
+Werkzeug==3.1.3

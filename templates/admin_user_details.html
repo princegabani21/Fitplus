@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}FitPluse | User Details{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <div>
+        <p class="eyebrow">USER REPORT</p>
+        <h1>{{ user.name }}</h1>
+    </div>
+</section>
+
+<div class="stats-grid">
+    <div class="card stat-card"><span>Email</span><strong>{{ user.email }}</strong></div>
+    <div class="card stat-card"><span>Role</span><strong>{{ user.role }}</strong></div>
+    <div class="card stat-card"><span>Profile</span><strong>{{ profile.bmi_category if profile else 'No profile' }}</strong></div>
+</div>
+
+<div class="card table-card">
+    <h2>Workouts</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Exercise</th>
+                <th>Duration</th>
+                <th>Calories</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for workout in workouts %}
+            <tr>
+                <td>{{ workout.date }}</td>
+                <td>{{ workout.exercise }}</td>
+                <td>{{ workout.duration }} min</td>
+                <td>{{ workout.calories_burned or 0 }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty-state">No workout records.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
